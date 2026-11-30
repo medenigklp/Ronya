@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F5">
+<title>Şifreli PDF Aç | Ronya Kimya</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="araclar/arac.css?v=1">
+</head>
+<body>
+<div class="rk-topbar"><a href="index.html"><img src="icon.10.png" alt="">Ronya Kimya</a><a class="rk-homebtn" href="index.html">Ana sayfa</a></div>
+
+<main class="sayfa">
+  <span class="ust-etiket">Araçlar</span>
+  <h1>Şifreli PDF aç</h1>
+  <p class="giris">Kilitli bir PDF'in şifresiz kopyasını hazırlar. Yazdırma ve kopyalama kısıtları da kalkar. Dosya telefonunda işlenir, hiçbir yere gönderilmez.</p>
+
+  <section class="kart" id="secim">
+    <h2>PDF'i seç</h2>
+    <label class="dosya-sec" id="birak">
+      <input type="file" id="dosya" accept="application/pdf,.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="9" y="12.5" width="6" height="5" rx="1"/><path d="M10.5 12.5v-1.2a1.5 1.5 0 0 1 3 0v1.2"/></svg>
+      <b>Dosya seç</b>
+      <span>Dosyalar, WhatsApp ya da e-postadan gelen PDF</span>
+    </label>
+    <div class="ayrac">ya da bağlantıdan getir</div>
+    <form class="alan" id="baglantiForm">
+      <input class="girdi" id="baglanti" type="url" inputmode="url" placeholder="https://…/dosya.pdf" autocomplete="off">
+      <button class="dugme ikincil" type="submit">Getir</button>
+    </form>
+    <div id="baglantiDurum"></div>
+  </section>
+
+  <section class="kart gizli" id="islem">
+    <div class="dosya-bilgi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+      <div><b id="ad">dosya.pdf</b><span id="boyut"></span></div>
+    </div>
+    <div id="durum"></div>
+
+    <form class="gizli" id="sifreForm" autocomplete="off">
+      <p style="margin:14px 0 8px">Bu PDF açılış şifresiyle korunuyor. Şifresini yaz:</p>
+      <div class="alan">
+        <div class="sifre-alani">
+          <input class="girdi" id="sifre" type="password" placeholder="PDF şifresi" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button type="button" id="goster" aria-label="Şifreyi göster">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <button class="dugme ana" type="submit" id="acBtn">Kilidi aç</button>
+      </div>
+      <p class="not">Hem açılış şifresi hem de sahip (düzenleme) şifresi işe yarar.</p>
+    </form>
+
+    <div class="gizli" id="sonuc">
+      <div class="durum iyi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>
+        <div><b>Şifresiz PDF hazır.</b> <span id="sonucAyrinti"></span></div></div>
+      <div class="alan" style="margin-top:14px">
+        <button class="dugme vurgu" type="button" id="indirBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>İndir</button>
+        <button class="dugme ikincil gizli" type="button" id="paylasBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></svg>Paylaş ya da kaydet</button>
+        <button class="dugme ikincil" type="button" id="acYeniBtn">Aç</button>
+      </div>
+    </div>
+
+    <button class="dugme ikincil kucuk" type="button" id="yeniBtn" style="margin-top:16px">Başka PDF seç</button>
+  </section>
+
+  <section class="kart">
+    <h2>Neleri açar?</h2>
+    <ul class="adimlar">
+      <li><b>Yazdırma ya da kopyalama kısıtı</b> olan PDF'ler şifre sormadan açılır.</li>
+      <li><b>Açılış şifresi</b> olan PDF'ler, şifresini yazınca açılır.</li>
+      <li>RC4, AES-128 ve AES-256 şifrelerinin hepsi desteklenir. Metinler seçilebilir kalır.</li>
+      <li>Şifresini bilmediğin bir PDF'i ve sertifika ya da DRM ile korunan dosyaları açmaz.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="araclar/pdf-coz.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var IKON = {
+    bilgi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+    kilit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    hata: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>'
+  };
+  var veri = null, dosyaAdi = 'belge.pdf', sonucBlob = null, sonucUrl = null;
+
+  function boyut(n) {
+    if (n < 1024) return n + ' bayt';
+    if (n < 1048576) return (n / 1024).toFixed(0) + ' KB';
+    return (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  }
+  function durum(tur, html) {
+    $('durum').innerHTML = html ? '<div class="durum ' + tur + '">' + (IKON[tur === 'kotu' ? 'hata' : tur === 'uyari' ? 'kilit' : 'bilgi']) + '<div>' + html + '</div></div>' : '';
+  }
+  function bekle(metin) {
+    $('durum').innerHTML = '<div class="durum bilgi"><span class="yukleniyor koyu"></span><div>' + metin + '</div></div>';
+  }
+  function izinEtiketleri(iz) {
+    if (!iz) return '';
+    var e = function (var_, ad) { return '<span class="etiket ' + (var_ ? 'var' : 'yok') + '">' + (var_ ? '✓ ' : '✕ ') + ad + '</span>'; };
+    return '<div class="etiketler">' + e(iz.yazdir, 'Yazdırma') + e(iz.kopyala, 'Kopyalama') + e(iz.degistir, 'Düzenleme') + '</div>';
+  }
+  function sifirla() {
+    veri = null; sonucBlob = null;
+    if (sonucUrl) { URL.revokeObjectURL(sonucUrl); sonucUrl = null; }
+    $('islem').classList.add('gizli');
+    $('secim').classList.remove('gizli');
+    $('sifreForm').classList.add('gizli');
+    $('sonuc').classList.add('gizli');
+    $('sifre').value = '';
+    $('dosya').value = '';
+    durum('', '');
+  }
+  function yukle(bytes, ad) {
+    veri = new Uint8Array(bytes);
+    dosyaAdi = (ad || 'belge.pdf').replace(/[\\/:*?"<>|]+/g, '_');
+    $('ad').textContent = dosyaAdi;
+    $('boyut').textContent = boyut(veri.length);
+    $('secim').classList.add('gizli');
+    $('islem').classList.remove('gizli');
+    $('sifreForm').classList.add('gizli');
+    $('sonuc').classList.add('gizli');
+    bekle('PDF inceleniyor…');
+    PdfCoz.incele(veri).then(function (b) {
+      if (!b.sifreli) {
+        durum('iyi', '<b>Bu PDF şifreli değil.</b> Olduğu gibi açılıp yazdırılabilir.');
+        sonucBlob = new Blob([veri], { type: 'application/pdf' });
+        sonucGoster('Dosyada değişiklik yapılmadı.');
+        return;
+      }
+      if (!b.sifreGerekli) {
+        durum('uyari', '<b>' + b.tur + ' ile kilitli</b>, açılış şifresi yok. Kısıtları kaldırıyorum…' + izinEtiketleri(b.izinler));
+        kilidiAc('');
+        return;
+      }
+      durum('uyari', '<b>' + b.tur + ' ile şifreli.</b>' + izinEtiketleri(b.izinler));
+      $('sifreForm').classList.remove('gizli');
+      setTimeout(function () { $('sifre').focus(); }, 50);
+    }, function (e) {
+      durum('kotu', e && e.kod === 'PDF' ? '<b>Bu dosya okunamadı.</b> ' + e.message : '<b>PDF açılamadı.</b> ' + (e && e.message ? e.message : ''));
+    });
+  }
+  function kilidiAc(sifre) {
+    var btn = $('acBtn');
+    btn.disabled = true;
+    var eski = btn.innerHTML;
+    btn.innerHTML = '<span class="yukleniyor"></span>';
+    var t0 = Date.now();
+    PdfCoz.coz(veri, sifre).then(function (r) {
+      btn.disabled = false; btn.innerHTML = eski;
+      $('sifreForm').classList.add('gizli');
+      sonucBlob = new Blob([r.veri], { type: 'application/pdf' });
+      var sn = ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',');
+      durum('', '');
+      sonucGoster(boyut(r.veri.length) + ', ' + sn + ' saniyede hazırlandı.');
+    }, function (e) {
+      btn.disabled = false; btn.innerHTML = eski;
+      if (e && e.kod === 'SIFRE') {
+        $('sifreForm').classList.remove('gizli');
+        durum('kotu', sifre ? '<b>Şifre yanlış.</b> Büyük-küçük harfe ve Türkçe karakterlere dikkat ederek yeniden dene.' : '<b>Bu PDF şifreyle açılıyor.</b>');
+        $('sifre').select();
+      } else durum('kotu', '<b>Kilit açılamadı.</b> ' + (e && e.message ? e.message : ''));
+    });
+  }
+  function yeniAd() {
+    var kok = dosyaAdi.replace(/\.pdf$/i, '');
+    return kok + '-kilitsiz.pdf';
+  }
+  function sonucGoster(ayrinti) {
+    $('sonucAyrinti').textContent = ayrinti;
+    $('sonuc').classList.remove('gizli');
+    if (sonucUrl) URL.revokeObjectURL(sonucUrl);
+    sonucUrl = URL.createObjectURL(sonucBlob);
+    var dosya = null;
+    try { dosya = new File([sonucBlob], yeniAd(), { type: 'application/pdf' }); } catch (e) {}
+    $('paylasBtn').classList.toggle('gizli', !(dosya && navigator.canShare && navigator.canShare({ files: [dosya] })));
+  }
+
+  $('dosya').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { yukle(r.result, f.name); };
+    r.onerror = function () { alert('Dosya okunamadı.'); };
+    r.readAsArrayBuffer(f);
+  });
+  var birak = $('birak');
+  ['dragenter', 'dragover'].forEach(function (t) { birak.addEventListener(t, function (e) { e.preventDefault(); birak.classList.add('uzerinde'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { birak.addEventListener(t, function () { birak.classList.remove('uzerinde'); }); });
+  birak.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) f.arrayBuffer().then(function (b) { yukle(b, f.name); });
+  });
+  $('baglantiForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = $('baglanti').value.trim();
+    var kutu = $('baglantiDurum');
+    if (!/^https?:\/\//i.test(url)) { kutu.innerHTML = '<div class="durum kotu">' + IKON.hata + '<div>Geçerli bir bağlantı yapıştır (https:// ile başlamalı).</div></div>'; return; }
+    kutu.innerHTML = '<div class="durum bilgi"><span class="yukleniyor koyu"></span><div>Dosya getiriliyor…</div></div>';
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('Sunucu ' + r.status + ' yanıtı verdi.');
+      var ad = decodeURIComponent((url.split('?')[0].split('/').pop() || 'belge.pdf'));
+      return r.arrayBuffer().then(function (b) { kutu.innerHTML = ''; yukle(b, /\.pdf$/i.test(ad) ? ad : ad + '.pdf'); });
+    }).catch(function (err) {
+      kutu.innerHTML = '<div class="durum kotu">' + IKON.hata + '<div><b>Bu bağlantıdaki dosyaya ulaşılamadı.</b> Birçok site dosyalarının başka sayfalardan alınmasına izin vermiyor. PDF\'i önce telefonuna indirip <b>Dosya seç</b> ile aç.</div></div>';
+    });
+  });
+  $('sifreForm').addEventListener('submit', function (e) { e.preventDefault(); kilidiAc($('sifre').value); });
+  $('goster').addEventListener('click', function () { var s = $('sifre'); s.type = s.type === 'password' ? 'text' : 'password'; });
+  $('indirBtn').addEventListener('click', function () {
+    if (!sonucUrl) return;
+    var a = document.createElement('a');
+    a.href = sonucUrl; a.download = yeniAd();
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('acYeniBtn').addEventListener('click', function () { if (sonucUrl) window.open(sonucUrl, '_blank'); });
+  $('paylasBtn').addEventListener('click', function () {
+    var f = new File([sonucBlob], yeniAd(), { type: 'application/pdf' });
+    navigator.share({ files: [f], title: yeniAd() }).catch(function () {});
+  });
+  $('yeniBtn').addEventListener('click', sifirla);
+})();
+</script>
+<script src="ronya-tema.js?v=17"></script>
+</body>
+</html>

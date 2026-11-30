@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var TEMA_SURUM = 'v12';
+  var TEMA_SURUM = 'v13';
   window.RONYA_TEMA = TEMA_SURUM;
 
   /* ---------- 1. ARAÇ LİSTESİ (ana sayfadaki gruplar) ----------
@@ -87,6 +87,14 @@
         ['board', 'Skor tablosu', 'Test sonuçlarına göre sıralama.', 'trophy'],
         ['video', 'Video dersler', 'Konu anlatım videoları.', 'video'],
         ['EXT:https://yokatlas.yok.gov.tr/', 'YÖK Atlas', 'Üniversite ve bölüm bilgileri. Yeni sekmede açılır.', 'cap']
+      ] },
+    { id: 'rk-arac', title: 'Araçlar', color: 'karbon',
+      sub: 'Not al, şifreli PDF ve ZIP aç, video ve fotoğraf indir.',
+      items: [
+        ['URL:notlar.html', 'Notlar', 'Notion gibi sayfa ve alt sayfalar, yapılacaklar, tablo, şablonlar. Notların bu cihazda saklanır.', 'note'],
+        ['URL:pdf-kilit.html', 'Şifreli PDF aç', 'Şifreli ya da kilitli PDF’in kilidini kaldır, şifresiz kopyasını kaydet.', 'lock'],
+        ['URL:zip.html', 'ZIP aç', 'ZIP içindeki fotoğraf, video ve belgeleri gör, tek tek ya da hepsini kaydet.', 'zip'],
+        ['URL:indir.html', 'Video ve fotoğraf indir', 'Instagram ya da YouTube bağlantısını yapıştır, dokun, indirilsin.', 'download']
       ] }
   ];
 
@@ -133,6 +141,10 @@
     gaslab: '<circle cx="12" cy="12" r="8.5"/>' + '<circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="13" cy="15" r="1.2" fill="currentColor" stroke="none"/><path d="M10.4 10.6l1.8.9M15.6 10.3l-1.2 1.4"/>',
     book: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/>',
     list: '<path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',
+    note: '<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
+    lock: '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.6"/>' + DOT(12, 15.8),
+    zip: '<path d="M5.5 3h13A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3z"/><path d="M12 3v1.8M12 6.6v1.8M12 10.2V12"/><rect x="10.2" y="13.5" width="3.6" height="4.5" rx="1"/>',
+    download: '<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 16.5V19A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
@@ -147,7 +159,7 @@
     ':root{--bg:#FBF8F5;--sf:#FFFFFF;--sf2:#F4EFEA;--sf3:#EDE6DF;--br:#E7E0D9;--br2:#D9D0C7;',
     '--ac:#D94800;--ac2:#B83D00;--ac3:#8F3000;--gr:#1B6B4A;--rd:#B42318;--yw:#A15C00;--cy:#0B5C8A;',
     '--tx:#14110F;--tx2:#5C554F;--tx3:#7A726B;--r:12px;--rsm:8px;--rlg:16px;--rxl:20px;',
-    '--kobalt:#F85300;--bakir:#0B5C8A;--sodyum:#1B6B4A;--potasyum:#5B3A8C;--lityum:#B42318;',
+    '--kobalt:#F85300;--bakir:#0B5C8A;--sodyum:#1B6B4A;--potasyum:#5B3A8C;--lityum:#B42318;--karbon:#4A433D;',
     '--rk-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;',
     '--rk-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;}',
 
@@ -299,14 +311,14 @@
     '.rk-ico svg{width:24px;height:24px;}',
     '.rk-tool b{display:block;font-size:17px;font-weight:600;line-height:1.3;margin-bottom:3px;}',
     '.rk-tool span span{display:block;font-size:15px;line-height:1.45;color:var(--tx2);}',
-    '.potasyum{--c:var(--potasyum)}.kobalt{--c:var(--kobalt)}.bakir{--c:var(--bakir)}.sodyum{--c:var(--sodyum)}.lityum{--c:var(--lityum)}',
+    '.potasyum{--c:var(--potasyum)}.kobalt{--c:var(--kobalt)}.bakir{--c:var(--bakir)}.sodyum{--c:var(--sodyum)}.lityum{--c:var(--lityum)}.karbon{--c:var(--karbon)}',
     '.rk-foot{border-top:1px solid var(--br);padding:28px 0 calc(env(safe-area-inset-bottom,0px) + 36px);color:var(--tx3);font-size:14.5px;}',
 
     /* ---------- Ana sayfa: kimyamed renkleri (açık zemin) ----------
        Yalnızca ana sayfa açıkken geçerli; diğer ekranlar koyu kalır. */
     'html{--bg:#FBF8F5;--sf:#FFFFFF;--sf2:#F4EFEA;--br:#E7E0D9;--br2:#D9D0C7;',
     '--tx:#14110F;--tx2:#5C554F;--tx3:#7A726B;--ac:#F85300;--ac2:#C54200;--ac3:#A33700;',
-    '--kobalt:#F85300;--bakir:#0B5C8A;--sodyum:#1B6B4A;--potasyum:#5B3A8C;--lityum:#B42318;}',
+    '--kobalt:#F85300;--bakir:#0B5C8A;--sodyum:#1B6B4A;--potasyum:#5B3A8C;--lityum:#B42318;--karbon:#4A433D;}',
     'html,body{background:#FBF8F5!important;color:#14110F;}',
     'html header{background:rgba(251,248,245,.94)!important;border-bottom-color:#E7E0D9!important;}',
     'html header .logo{-webkit-text-fill-color:#14110F!important;color:#14110F!important;}',

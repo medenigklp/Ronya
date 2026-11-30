@@ -1,0 +1,78 @@
+/* RONYA KİMYA — araç sayfaları ortak görünüm (PDF kilidi, ZIP, indirme, notlar)
+   Renkler banka.html ile aynı: krem zemin, turuncu vurgu. */
+:root{
+  --paper:#FBF8F5; --card:#FFFFFF; --soft:#F4EFEA; --line:#E7E0D9; --line2:#D9D0C7;
+  --ink:#14110F; --ink2:#5C554F; --ink3:#857C74;
+  --or:#F85300; --or2:#C54200; --orbg:#FFF1E9;
+  --bl:#0B5C8A; --blbg:#EAF3F8; --gr:#1B6B4A; --grbg:#E8F3EE; --pu:#5B3A8C; --pubg:#F1ECF7; --rd:#B42318; --rdbg:#FCEDEB;
+  --disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--bl)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
+.rk-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line)}
+.rk-topbar a:first-child{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 21px/1 var(--disp)}
+.rk-topbar img{height:34px;width:auto;border-radius:8px}
+.rk-topbar .rk-homebtn{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:500}
+.sayfa{max-width:720px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.ust-etiket{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
+h1{font:800 clamp(30px,6vw,42px)/1.06 var(--disp);letter-spacing:-.025em;margin:10px 0 10px;text-wrap:balance}
+.giris{color:var(--ink2);margin:0 0 22px;max-width:60ch}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 16px}
+.kart h2{font:700 20px/1.2 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
+.kart p{margin:0 0 10px}
+.alan{display:flex;gap:10px;flex-wrap:wrap}
+.girdi{flex:1 1 220px;min-width:0;height:52px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;padding:0 14px;font-size:17px;outline:none}
+.girdi:focus{border-color:var(--or)}
+textarea.girdi{height:auto;padding:12px 14px;resize:vertical}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font-weight:600;font-size:17px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.dugme svg{width:20px;height:20px;flex:none}
+.dugme.ana{background:var(--ink);color:#fff}
+.dugme.ana:hover{background:var(--or)}
+.dugme.vurgu{background:var(--or);color:#fff}
+.dugme.vurgu:hover{background:var(--or2)}
+.dugme.ikincil{background:#fff;border-color:var(--line2);color:var(--ink)}
+.dugme.ikincil:hover{background:var(--soft)}
+.dugme.kucuk{min-height:40px;padding:0 14px;font-size:15px;border-radius:10px}
+.dugme:disabled{opacity:.45;cursor:not-allowed}
+.dugme.tam{width:100%}
+.dosya-sec{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed var(--line2);border-radius:var(--r);background:var(--soft);text-align:center;padding:20px;cursor:pointer;color:var(--ink2)}
+.dosya-sec:hover,.dosya-sec.uzerinde{border-color:var(--or);background:var(--orbg)}
+.dosya-sec input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dosya-sec svg{width:40px;height:40px;color:var(--or)}
+.dosya-sec b{color:var(--ink);font-size:18px}
+.ayrac{display:flex;align-items:center;gap:12px;color:var(--ink3);font-size:14px;margin:16px 0}
+.ayrac::before,.ayrac::after{content:"";flex:1;height:1px;background:var(--line)}
+.durum{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;margin:12px 0 0;font-size:16px}
+.durum svg{width:22px;height:22px;flex:none;margin-top:1px}
+.durum.bilgi{background:var(--blbg);color:#0A4A6E}
+.durum.iyi{background:var(--grbg);color:#14553A}
+.durum.uyari{background:var(--orbg);color:#8F3000}
+.durum.kotu{background:var(--rdbg);color:#8A1B12}
+.durum b{color:inherit}
+.gizli{display:none!important}
+.yukleniyor{display:inline-block;width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:don .8s linear infinite}
+.yukleniyor.koyu{border-color:var(--line);border-top-color:var(--or)}
+@keyframes don{to{transform:rotate(360deg)}}
+.dosya-bilgi{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);margin-bottom:12px}
+.dosya-bilgi svg{width:28px;height:28px;flex:none;color:var(--or)}
+.dosya-bilgi div{min-width:0}
+.dosya-bilgi b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dosya-bilgi span{font-size:14px;color:var(--ink2)}
+.etiketler{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.etiket{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:14px;font-weight:500;background:var(--soft);color:var(--ink2)}
+.etiket.yok{background:var(--rdbg);color:var(--rd)}
+.etiket.var{background:var(--grbg);color:var(--gr)}
+.not{font-size:14.5px;color:var(--ink3);margin:14px 0 0}
+.adimlar{margin:0;padding-left:22px}
+.adimlar li{margin:0 0 10px}
+.kod{font:500 15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 6px;word-break:break-all}
+.sifre-alani{position:relative;flex:1 1 220px;min-width:0}
+.sifre-alani .girdi{width:100%;padding-right:56px}
+.sifre-alani button{position:absolute;right:4px;top:4px;height:44px;width:48px;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:10px}
+@media (max-width:520px){.dugme{width:100%}.alan>.dugme{flex:1 1 100%}}

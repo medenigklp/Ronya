@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F5">
+<title>ZIP Aç | Ronya Kimya</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="araclar/arac.css?v=1">
+<style>
+.arsiv-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.arsiv-ust h2{margin:0;font:700 20px/1.2 var(--disp);word-break:break-word}
+.arsiv-ust span{color:var(--ink2);font-size:15px}
+.yol{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 10px;font-size:15px}
+.yol button{border:0;background:none;color:var(--bl);padding:6px 4px;cursor:pointer;font-weight:500;border-radius:6px}
+.yol button:last-child{color:var(--ink);font-weight:600;cursor:default}
+.yol i{color:var(--ink3);font-style:normal}
+.liste{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.liste li{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 14px;border-top:1px solid var(--line);background:#fff;min-height:60px}
+.liste li:first-child{border-top:0}
+.liste li .ac{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;cursor:pointer;padding:0;color:var(--ink)}
+.liste li .ac svg{width:30px;height:30px;flex:none}
+.liste li .ac b{display:block;font-weight:500;word-break:break-word;line-height:1.3}
+.liste li .ac small{display:block;color:var(--ink3);font-size:14px;margin-top:2px}
+.liste li .ind{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.liste li .ind svg{width:20px;height:20px}
+.liste li:hover{background:var(--soft)}
+.ik-klasor{color:#C58B00}.ik-resim{color:var(--gr)}.ik-pdf{color:var(--rd)}.ik-video{color:var(--pu)}.ik-ses{color:var(--bl)}.ik-yazi{color:var(--ink2)}.ik-diger{color:var(--ink3)}.ik-zip{color:var(--or)}
+.bos{padding:24px;text-align:center;color:var(--ink3)}
+.onizleme{position:fixed;inset:0;z-index:9500;background:rgba(20,17,15,.55);display:flex;align-items:flex-end;justify-content:center}
+.onizleme .pano{width:min(760px,100%);max-height:92vh;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+@media (min-width:760px){.onizleme{align-items:center}.onizleme .pano{border-radius:20px;max-height:86vh}}
+.onizleme header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.onizleme header div{flex:1;min-width:0}
+.onizleme header b{display:block;word-break:break-word;line-height:1.3}
+.onizleme header small{color:var(--ink3)}
+.onizleme header button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:22px;line-height:1}
+.onizleme .govde{flex:1;overflow:auto;background:var(--soft);display:flex;align-items:center;justify-content:center;min-height:200px}
+.onizleme .govde img,.onizleme .govde video{max-width:100%;max-height:70vh;display:block}
+.onizleme .govde audio{width:90%}
+.onizleme .govde pre{align-self:stretch;margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;width:100%}
+.onizleme .govde .yok{padding:30px;text-align:center;color:var(--ink2)}
+.onizleme footer{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.onizleme footer .dugme{flex:1 1 140px}
+</style>
+</head>
+<body>
+<div class="rk-topbar"><a href="index.html"><img src="icon.10.png" alt="">Ronya Kimya</a><a class="rk-homebtn" href="index.html">Ana sayfa</a></div>
+
+<main class="sayfa">
+  <span class="ust-etiket">Araçlar</span>
+  <h1>ZIP aç</h1>
+  <p class="giris">Sana ZIP olarak gönderilen dosyaları aç, içindekilere bak, istediğini indir ya da telefonuna kaydet. Dosya telefonunda açılır, hiçbir yere gönderilmez.</p>
+
+  <section class="kart" id="secim">
+    <h2>ZIP dosyasını seç</h2>
+    <label class="dosya-sec" id="birak">
+      <input type="file" id="dosya" accept=".zip,application/zip,application/x-zip-compressed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M12 9v1.5M12 12v1.5M12 15v1"/></svg>
+      <b>Dosya seç</b>
+      <span>WhatsApp, e-posta ya da Dosyalar'daki .zip</span>
+    </label>
+    <div class="ayrac">ya da bağlantıdan getir</div>
+    <form class="alan" id="baglantiForm">
+      <input class="girdi" id="baglanti" type="url" inputmode="url" placeholder="https://…/dosyalar.zip" autocomplete="off">
+      <button class="dugme ikincil" type="submit">Getir</button>
+    </form>
+    <div id="secimDurum"></div>
+  </section>
+
+  <section class="kart gizli" id="arsiv">
+    <div class="arsiv-ust">
+      <div><h2 id="arsivAd">arsiv.zip</h2><span id="arsivOzet"></span></div>
+      <button class="dugme ikincil kucuk" type="button" id="yeniBtn">Başka ZIP</button>
+    </div>
+    <div class="alan" style="margin-bottom:12px">
+      <button class="dugme vurgu gizli" type="button" id="hepsiPaylas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></svg>Hepsini telefona kaydet</button>
+      <button class="dugme ikincil" type="button" id="hepsiIndir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Hepsini indir</button>
+    </div>
+    <div id="arsivDurum"></div>
+    <nav class="yol" id="yol"></nav>
+    <ul class="liste" id="liste"></ul>
+  </section>
+</main>
+
+<div class="onizleme gizli" id="onizleme" role="dialog" aria-modal="true">
+  <div class="pano">
+    <header><div><b id="onAd"></b><small id="onBoyut"></small></div><button type="button" id="onKapat" aria-label="Kapat">×</button></header>
+    <div class="govde" id="onGovde"></div>
+    <footer>
+      <button class="dugme vurgu" type="button" id="onIndir">İndir</button>
+      <button class="dugme ikincil gizli" type="button" id="onPaylas">Paylaş ya da kaydet</button>
+    </footer>
+  </div>
+</div>
+
+<script src="araclar/jszip.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Windows'ta Türkçe adlarla yapılan ZIP'ler (UTF-8 işareti olmadan) CP857 kodlamasıyla gelir */
+  var CP857 = 'ÇüéâäàåçêëèïîıÄÅÉæÆôöòûùİÖÜø£ØŞşáíóúñÑĞğ¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ºªÊËÈ?ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµ?×ÚÛÙìÿ¯´\u00AD±?¾¶§÷¸°¨·¹³²■\u00A0';
+  var utf8 = new TextDecoder('utf-8', { fatal: true });
+  function adCoz(b) {
+    var u = b instanceof Uint8Array ? b : Uint8Array.from(b);
+    try { return utf8.decode(u); } catch (e) {}
+    var s = '';
+    for (var i = 0; i < u.length; i++) s += u[i] < 128 ? String.fromCharCode(u[i]) : (CP857[u[i] - 128] || '?');
+    return s;
+  }
+
+  var TUR = {
+    resim: /\.(jpe?g|png|gif|webp|bmp|heic|heif|svg|avif)$/i,
+    pdf: /\.pdf$/i,
+    video: /\.(mp4|m4v|mov|webm)$/i,
+    ses: /\.(mp3|m4a|aac|wav|ogg|opus)$/i,
+    yazi: /\.(txt|csv|json|md|html?|xml|js|css|py|tex|log|srt|ini|yaml|yml)$/i,
+    zip: /\.zip$/i
+  };
+  var MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif', svg: 'image/svg+xml', avif: 'image/avif',
+    pdf: 'application/pdf', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', opus: 'audio/ogg',
+    txt: 'text/plain', csv: 'text/csv', json: 'application/json', md: 'text/markdown', html: 'text/html', htm: 'text/html', xml: 'text/xml',
+    doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', zip: 'application/zip' };
+  function tur(ad) { for (var k in TUR) if (TUR[k].test(ad)) return k; return 'diger'; }
+  function mime(ad) { var m = /\.([a-z0-9]+)$/i.exec(ad); return (m && MIME[m[1].toLowerCase()]) || 'application/octet-stream'; }
+  function boyut(n) {
+    if (n == null) return '';
+    if (n < 1024) return n + ' bayt';
+    if (n < 1048576) return Math.round(n / 1024) + ' KB';
+    return (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
+  var IKON = {
+    klasor: '<svg ' + S + '><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    resim: '<svg ' + S + '><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg>',
+    pdf: '<svg ' + S + '><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 15.5h7M8.5 12h4"/></svg>',
+    video: '<svg ' + S + '><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/></svg>',
+    ses: '<svg ' + S + '><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
+    yazi: '<svg ' + S + '><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12h7M8.5 15.5h7M8.5 8.5h3"/></svg>',
+    zip: '<svg ' + S + '><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 5v1.5M11 8.5V10M11 12v1.5"/><rect x="9.5" y="15" width="3" height="3" rx=".7"/></svg>',
+    diger: '<svg ' + S + '><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+    indir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
+  };
+
+  var yigin = [];            /* iç içe ZIP'ler: [{ ad, zip, dosyalar }] */
+  var klasor = '';
+  var acik = null;           /* önizlemedeki dosya */
+
+  function durum(yer, tur, html) {
+    $(yer).innerHTML = html ? '<div class="durum ' + tur + '"><div>' + html + '</div></div>' : '';
+  }
+  function ac(veri, ad, icIce) {
+    durum('secimDurum', 'bilgi', '<span class="yukleniyor koyu"></span> ZIP açılıyor…');
+    return JSZip.loadAsync(veri, { decodeFileName: adCoz }).then(function (zip) {
+      var dosyalar = [];
+      zip.forEach(function (yol, g) {
+        if (/(^|\/)__MACOSX\//.test(yol) || /(^|\/)\.DS_Store$/.test(yol)) return;
+        dosyalar.push({ yol: yol.replace(/\/$/, ''), klasor: g.dir, boyut: g._data && g._data.uncompressedSize, g: g });
+      });
+      if (!icIce) yigin = [];
+      yigin.push({ ad: ad, zip: zip, dosyalar: dosyalar });
+      klasor = '';
+      durum('secimDurum', '', '');
+      $('secim').classList.add('gizli');
+      $('arsiv').classList.remove('gizli');
+      ciz();
+    }).catch(function (e) {
+      var m = String(e && e.message || e);
+      var metin = /encrypted/i.test(m) ? '<b>Bu ZIP şifreli.</b> Şifreli ZIP dosyaları şimdilik açılamıyor. Göndereninden şifresiz hâlini iste.'
+        : /end of central directory|corrupted|signature/i.test(m) ? '<b>Bu dosya bir ZIP değil ya da bozuk.</b> Dosyanın tamamen indiğinden emin ol.'
+          : '<b>ZIP açılamadı.</b> ' + esc(m);
+      if (icIce) alert(metin.replace(/<[^>]+>/g, ''));
+      else durum('secimDurum', 'kotu', metin);
+    });
+  }
+  function aktif() { return yigin[yigin.length - 1]; }
+  function ciz() {
+    var a = aktif();
+    var dosyaSay = a.dosyalar.filter(function (d) { return !d.klasor; }).length;
+    var toplam = a.dosyalar.reduce(function (t, d) { return t + (d.klasor ? 0 : (d.boyut || 0)); }, 0);
+    $('arsivAd').textContent = a.ad;
+    $('arsivOzet').textContent = dosyaSay + ' dosya, ' + boyut(toplam);
+    /* yol çubuğu */
+    var parcalar = klasor ? klasor.split('/') : [];
+    var yol = '';
+    yigin.forEach(function (y, i) {
+      yol += '<button type="button" data-arsiv="' + i + '">' + esc(i === 0 ? y.ad : y.ad.split('/').pop()) + '</button>' + (i < yigin.length - 1 || parcalar.length ? '<i>›</i>' : '');
+    });
+    parcalar.forEach(function (p, i) {
+      yol += '<button type="button" data-klasor="' + esc(parcalar.slice(0, i + 1).join('/')) + '">' + esc(p) + '</button>' + (i < parcalar.length - 1 ? '<i>›</i>' : '');
+    });
+    $('yol').innerHTML = yol;
+    /* bu klasördeki öğeler (klasörler önce) */
+    var on = klasor ? klasor + '/' : '';
+    var klasorler = {}, dosyalar = [];
+    a.dosyalar.forEach(function (d) {
+      if (d.yol.indexOf(on) !== 0 || d.yol === klasor) return;
+      var kalan = d.yol.slice(on.length);
+      var i = kalan.indexOf('/');
+      if (i >= 0) klasorler[kalan.slice(0, i)] = (klasorler[kalan.slice(0, i)] || 0) + 1;
+      else if (d.klasor) klasorler[kalan] = klasorler[kalan] || 0;
+      else dosyalar.push(d);
+    });
+    var h = '';
+    Object.keys(klasorler).sort(function (x, y) { return x.localeCompare(y, 'tr'); }).forEach(function (k) {
+      h += '<li><button class="ac" type="button" data-git="' + esc(on + k) + '"><span class="ik-klasor">' + IKON.klasor + '</span><span><b>' + esc(k) + '</b><small>Klasör</small></span></button></li>';
+    });
+    dosyalar.sort(function (x, y) { return x.yol.localeCompare(y.yol, 'tr', { numeric: true }); }).forEach(function (d) {
+      var ad = d.yol.slice(on.length), t = tur(ad);
+      h += '<li><button class="ac" type="button" data-dosya="' + esc(d.yol) + '"><span class="ik-' + t + '">' + IKON[t] + '</span><span><b>' + esc(ad) + '</b><small>' + boyut(d.boyut) + (t === 'zip' ? ', ZIP: açmak için dokun' : '') + '</small></span></button>' +
+        '<button class="ind" type="button" data-indir="' + esc(d.yol) + '" aria-label="İndir">' + IKON.indir + '</button></li>';
+    });
+    $('liste').innerHTML = h || '<li class="bos">Bu klasör boş.</li>';
+    var paylasabilir = !!(navigator.canShare && window.File);
+    $('hepsiPaylas').classList.toggle('gizli', !paylasabilir || !dosyaSay);
+    $('hepsiIndir').disabled = !dosyaSay;
+  }
+  function bul(yol) { return aktif().dosyalar.filter(function (d) { return d.yol === yol; })[0]; }
+  function blobAl(d) {
+    return d.g.async('uint8array').then(function (u) { return new Blob([u], { type: mime(d.yol) }); });
+  }
+  function indir(blob, ad) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = ad.split('/').pop();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function onizle(d) {
+    var ad = d.yol.split('/').pop(), t = tur(ad);
+    if (t === 'zip') {
+      d.g.async('uint8array').then(function (u) { ac(u, ad, true); });
+      return;
+    }
+    acik = { d: d, blob: null, url: null };
+    $('onAd').textContent = ad;
+    $('onBoyut').textContent = boyut(d.boyut);
+    $('onGovde').innerHTML = '<span class="yukleniyor koyu"></span>';
+    $('onizleme').classList.remove('gizli');
+    document.body.style.overflow = 'hidden';
+    blobAl(d).then(function (blob) {
+      if (!acik || acik.d !== d) return;
+      acik.blob = blob;
+      acik.url = URL.createObjectURL(blob);
+      var g = $('onGovde');
+      if (t === 'resim') g.innerHTML = '<img alt="" src="' + acik.url + '">';
+      else if (t === 'video') g.innerHTML = '<video controls playsinline src="' + acik.url + '"></video>';
+      else if (t === 'ses') g.innerHTML = '<audio controls src="' + acik.url + '"></audio>';
+      else if (t === 'pdf') g.innerHTML = '<div class="yok">PDF yeni sekmede açılır.<br><br><button class="dugme ana" type="button" id="pdfAc">PDF\'i aç</button></div>';
+      else if (t === 'yazi') {
+        blob.slice(0, 400000).arrayBuffer().then(function (b) {
+          var metin;
+          try { metin = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { metin = new TextDecoder('windows-1254').decode(b); }
+          g.innerHTML = '<pre></pre>';
+          g.firstChild.textContent = metin + (d.boyut > 400000 ? '\n\n… (dosyanın başı gösteriliyor)' : '');
+        });
+      } else g.innerHTML = '<div class="yok">Bu dosya türü burada önizlenemiyor.<br>İndirip ya da telefona kaydedip açabilirsin.</div>';
+      var f = null;
+      try { f = new File([blob], ad, { type: blob.type }); } catch (e) {}
+      $('onPaylas').classList.toggle('gizli', !(f && navigator.canShare && navigator.canShare({ files: [f] })));
+    });
+  }
+  function kapat() {
+    $('onizleme').classList.add('gizli');
+    document.body.style.overflow = '';
+    $('onGovde').innerHTML = '';
+    if (acik && acik.url) setTimeout(function (u) { URL.revokeObjectURL(u); }.bind(null, acik.url), 30000);
+    acik = null;
+  }
+
+  /* olaylar */
+  $('dosya').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (f) f.arrayBuffer().then(function (b) { ac(b, f.name); });
+  });
+  var birak = $('birak');
+  ['dragenter', 'dragover'].forEach(function (t) { birak.addEventListener(t, function (e) { e.preventDefault(); birak.classList.add('uzerinde'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { birak.addEventListener(t, function () { birak.classList.remove('uzerinde'); }); });
+  birak.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) f.arrayBuffer().then(function (b) { ac(b, f.name); });
+  });
+  $('baglantiForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = $('baglanti').value.trim();
+    if (!/^https?:\/\//i.test(url)) { durum('secimDurum', 'kotu', 'Geçerli bir bağlantı yapıştır (https:// ile başlamalı).'); return; }
+    durum('secimDurum', 'bilgi', '<span class="yukleniyor koyu"></span> Dosya getiriliyor…');
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.arrayBuffer();
+    }).then(function (b) {
+      ac(b, decodeURIComponent(url.split('?')[0].split('/').pop() || 'arsiv.zip'));
+    }).catch(function () {
+      durum('secimDurum', 'kotu', '<b>Bu bağlantıdaki dosyaya ulaşılamadı.</b> Birçok site dosyalarının başka sayfalardan alınmasına izin vermiyor. ZIP\'i önce telefonuna indirip <b>Dosya seç</b> ile aç.');
+    });
+  });
+  $('liste').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.git != null) { klasor = b.dataset.git; ciz(); window.scrollTo(0, $('arsiv').offsetTop - 10); return; }
+    if (b.dataset.dosya != null) { onizle(bul(b.dataset.dosya)); return; }
+    if (b.dataset.indir != null) { var d = bul(b.dataset.indir); blobAl(d).then(function (bl) { indir(bl, d.yol); }); }
+  });
+  $('yol').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.arsiv != null) {
+      var i = +b.dataset.arsiv;
+      if (i < yigin.length - 1) { yigin = yigin.slice(0, i + 1); klasor = ''; ciz(); }
+      else { klasor = ''; ciz(); }
+    } else if (b.dataset.klasor != null) { klasor = b.dataset.klasor; ciz(); }
+  });
+  $('yeniBtn').addEventListener('click', function () {
+    yigin = []; klasor = '';
+    $('dosya').value = '';
+    $('arsiv').classList.add('gizli');
+    $('secim').classList.remove('gizli');
+    durum('arsivDurum', '', '');
+  });
+  function hepsi() { return aktif().dosyalar.filter(function (d) { return !d.klasor; }); }
+  $('hepsiIndir').addEventListener('click', function () {
+    var liste = hepsi(), i = 0;
+    durum('arsivDurum', 'bilgi', liste.length + ' dosya indiriliyor. Tarayıcı izin isterse <b>İzin ver</b> de.');
+    (function sonraki() {
+      if (i >= liste.length) { durum('arsivDurum', 'iyi', 'İndirme tamamlandı. Dosyalar <b>Dosyalar › İndirilenler</b> klasöründe.'); return; }
+      var d = liste[i++];
+      blobAl(d).then(function (bl) { indir(bl, d.yol); setTimeout(sonraki, 450); });
+    })();
+  });
+  $('hepsiPaylas').addEventListener('click', function () {
+    var liste = hepsi();
+    durum('arsivDurum', 'bilgi', '<span class="yukleniyor koyu"></span> Dosyalar hazırlanıyor…');
+    Promise.all(liste.map(function (d) { return blobAl(d).then(function (bl) { return new File([bl], d.yol.split('/').pop(), { type: bl.type }); }); })).then(function (files) {
+      if (!navigator.canShare({ files: files })) { durum('arsivDurum', 'uyari', 'Bu dosyalar birlikte paylaşılamıyor. <b>Hepsini indir</b> düğmesini kullan.'); return; }
+      durum('arsivDurum', '', '');
+      return navigator.share({ files: files }).catch(function () {});
+    });
+  });
+  $('onKapat').addEventListener('click', kapat);
+  $('onizleme').addEventListener('click', function (e) { if (e.target === this) kapat(); });
+  $('onGovde').addEventListener('click', function (e) { if (e.target.id === 'pdfAc' && acik && acik.url) window.open(acik.url, '_blank'); });
+  $('onIndir').addEventListener('click', function () { if (acik && acik.blob) indir(acik.blob, acik.d.yol); });
+  $('onPaylas').addEventListener('click', function () {
+    if (!acik || !acik.blob) return;
+    var f = new File([acik.blob], acik.d.yol.split('/').pop(), { type: acik.blob.type });
+    navigator.share({ files: [f] }).catch(function () {});
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && acik) kapat(); });
+})();
+</script>
+<script src="ronya-tema.js?v=17"></script>
+</body>
+</html>

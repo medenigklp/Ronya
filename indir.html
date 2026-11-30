@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F5">
+<title>Video ve Fotoğraf İndir | Ronya Kimya</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="araclar/arac.css?v=1">
+<style>
+.platformlar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.platform{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink3);transition:.15s}
+.platform svg{width:20px;height:20px}
+.platform.secili.ig{border-color:#C13584;color:#C13584;background:#FCEFF6}
+.platform.secili.yt{border-color:#D41E1E;color:#D41E1E;background:#FDEEEE}
+.platform.secili.diger{border-color:var(--bl);color:var(--bl);background:var(--blbg)}
+.secenekler{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
+.secenekler label{display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.secenekler select{height:44px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;padding:0 10px}
+.anahtar{position:relative;width:52px;height:32px;flex:none}
+.anahtar input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.anahtar span{position:absolute;inset:0;border-radius:999px;background:var(--line2);transition:.2s}
+.anahtar span::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.anahtar input:checked+span{background:var(--or)}
+.anahtar input:checked+span::after{transform:translateX(20px)}
+.ogeler{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+.oge{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.oge .resim{aspect-ratio:1;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.oge .resim svg{width:36px;height:36px}
+.oge .dugme{border-radius:0;min-height:44px;font-size:15px}
+.gecmis{list-style:none;margin:0;padding:0}
+.gecmis li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.gecmis li:first-child{border-top:0}
+.gecmis li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.gecmis li b{font-weight:600;color:var(--ink)}
+.gecmis li button{border:1px solid var(--line);background:#fff;border-radius:8px;height:36px;padding:0 10px;cursor:pointer;color:var(--ink2)}
+details.kart summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 20px/1.2 var(--disp)}
+details.kart summary::-webkit-details-marker{display:none}
+details.kart summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);transition:.2s;flex:none;margin-right:4px}
+details.kart[open] summary::after{transform:rotate(-135deg)}
+.ayar-satir{display:flex;flex-direction:column;gap:6px;margin:14px 0 0}
+.ayar-satir label{font-weight:600;font-size:15px}
+</style>
+</head>
+<body>
+<div class="rk-topbar"><a href="index.html"><img src="icon.10.png" alt="">Ronya Kimya</a><a class="rk-homebtn" href="index.html">Ana sayfa</a></div>
+
+<main class="sayfa">
+  <span class="ust-etiket">Araçlar</span>
+  <h1>Video ve fotoğraf indir</h1>
+  <p class="giris">Instagram ya da YouTube bağlantısını yapıştır, <b>İndir</b>'e bas. Dosya telefonuna iner.</p>
+
+  <section class="kart">
+    <div class="platformlar">
+      <span class="platform ig" id="pIg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</span>
+      <span class="platform yt" id="pYt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>YouTube</span>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="alan">
+        <input class="girdi" id="baglanti" type="url" inputmode="url" placeholder="Bağlantıyı buraya yapıştır" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="dugme ikincil" type="button" id="yapistir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Yapıştır</button>
+      </div>
+      <div class="secenekler" id="ytSecenek">
+        <label>Kalite
+          <select id="kalite">
+            <option value="360">360p</option>
+            <option value="480">480p</option>
+            <option value="720" selected>720p</option>
+            <option value="1080">1080p</option>
+            <option value="max">En yüksek</option>
+          </select>
+        </label>
+        <label><span class="anahtar"><input type="checkbox" id="ses"><span></span></span>Yalnızca ses (MP3)</label>
+      </div>
+      <button class="dugme ana tam" type="submit" id="indirBtn" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>İndir</button>
+    </form>
+    <div id="durum"></div>
+    <div id="sonuc"></div>
+  </section>
+
+  <section class="kart gizli" id="gecmisKart">
+    <h2>Son indirdiklerin</h2>
+    <ul class="gecmis" id="gecmis"></ul>
+  </section>
+
+  <details class="kart" id="kurulum">
+    <summary id="kurulumBaslik">İndirme sunucusu</summary>
+    <div id="kurulumIcerik">
+      <p style="margin-top:14px">Instagram ve YouTube, videolarının tarayıcıdan doğrudan indirilmesine izin vermiyor. Bu işi, açık kaynaklı <b>cobalt</b> yazılımını çalıştıran küçük bir sunucu yapar. Sunucu senin hesabında çalışır. Bir kez kurman yeterli.</p>
+      <ol class="adimlar">
+        <li><a href="https://railway.com" target="_blank" rel="noopener">railway.com</a>'a gir, GitHub hesabınla oturum aç. Hobby planı aylık yaklaşık 5 dolar.</li>
+        <li><b>New Project</b> › <b>Docker Image</b>'ı seç, kutuya <span class="kod">ghcr.io/imputnet/cobalt:latest</span> yaz ve onayla.</li>
+        <li>Açılan serviste <b>Settings</b> › <b>Networking</b> › <b>Generate Domain</b>'e bas, port olarak <span class="kod">9000</span> yaz. Çıkan adresi kopyala (…up.railway.app gibi).</li>
+        <li><b>Variables</b> bölümüne <span class="kod">API_URL</span> adlı bir değişken ekle, değer olarak bu adresi <span class="kod">https://</span> ile başlayıp <span class="kod">/</span> ile bitecek şekilde yapıştır. Servis kendiliğinden yeniden başlar.</li>
+        <li>Adresi aşağıdaki kutuya yapıştır, <b>Kaydet ve dene</b>'ye bas.</li>
+      </ol>
+    </div>
+    <div class="ayar-satir">
+      <label for="sunucu">Sunucu adresi</label>
+      <input class="girdi" id="sunucu" type="url" inputmode="url" placeholder="https://…up.railway.app/" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="ayar-satir">
+      <label for="anahtarKodu">API anahtarı (isteğe bağlı)</label>
+      <input class="girdi" id="anahtarKodu" type="text" placeholder="Sunucuda anahtar zorunluysa" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="alan" style="margin-top:14px">
+      <button class="dugme ana" type="button" id="kaydet">Kaydet ve dene</button>
+    </div>
+    <div id="ayarDurum"></div>
+    <p class="not">Ayarlar yalnızca bu telefonda saklanır. YouTube zaman zaman sunucuları geçici olarak engelleyebilir. Öyle olursa biraz sonra yeniden dene.</p>
+  </details>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AYAR_ANAHTARI = 'ronya-indir-ayar', GECMIS_ANAHTARI = 'ronya-indir-gecmis';
+  function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
+  function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var ayar = oku(AYAR_ANAHTARI, {});
+  var IKON = {
+    bilgi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+    iyi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>',
+    kotu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/></svg>',
+    foto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg>'
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function durum(yer, tur, html) {
+    $(yer).innerHTML = html ? '<div class="durum ' + tur + '">' + (tur === 'bekle' ? '<span class="yukleniyor koyu"></span>' : (IKON[tur] || IKON.bilgi)) + '<div>' + html + '</div></div>' : '';
+    if (tur === 'bekle') $(yer).firstChild.className = 'durum bilgi';
+  }
+  function sunucuAdresi() {
+    var s = (ayar.sunucu || '').trim();
+    if (!s) return '';
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    return s.replace(/\/+$/, '') + '/';
+  }
+
+  /* platform algılama */
+  function platform(url) {
+    if (/(^|\.)instagram\.com\//i.test(url.replace(/^https?:\/\//i, '').replace(/^www\./i, '') + '/') || /instagram\.com/i.test(url)) return 'ig';
+    if (/(youtube\.com|youtu\.be|youtube-nocookie\.com)/i.test(url)) return 'yt';
+    return url ? 'diger' : '';
+  }
+  function baglantiAyikla(metin) {
+    var m = /(https?:\/\/[^\s<>"']+)/i.exec(metin || '');
+    return m ? m[1].replace(/[),.;]+$/, '') : (metin || '').trim();
+  }
+  function platformGoster() {
+    var p = platform($('baglanti').value.trim());
+    $('pIg').classList.toggle('secili', p === 'ig');
+    $('pYt').classList.toggle('secili', p === 'yt');
+    $('ytSecenek').style.display = p === 'ig' ? 'none' : '';
+  }
+  $('baglanti').addEventListener('input', platformGoster);
+  $('baglanti').addEventListener('paste', function (e) {
+    var t = (e.clipboardData || window.clipboardData);
+    if (!t) return;
+    var v = t.getData('text');
+    var u = baglantiAyikla(v);
+    if (u !== v.trim()) { e.preventDefault(); this.value = u; platformGoster(); }
+  });
+  $('yapistir').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (t) { $('baglanti').value = baglantiAyikla(t); platformGoster(); }, function () { $('baglanti').focus(); });
+    } else $('baglanti').focus();
+  });
+
+  /* cobalt hata kodları */
+  var HATA = {
+    'link.invalid': 'Bu bağlantı geçerli değil. Bağlantıyı yeniden kopyala.',
+    'link.unsupported': 'Bu siteden indirme desteklenmiyor.',
+    'service.unsupported': 'Bu siteden indirme desteklenmiyor.',
+    'service.disabled': 'Bu site sunucuda kapalı.',
+    'content.video.unavailable': 'Video bulunamadı ya da kaldırılmış.',
+    'content.video.private': 'Bu video gizli, indirilemez.',
+    'content.video.age': 'Yaş sınırlı video. Sunucu oturum açmadan indiremiyor.',
+    'content.video.live': 'Canlı yayınlar indirilemez.',
+    'content.video.region': 'Bu video sunucunun bulunduğu ülkede açık değil.',
+    'content.region': 'Bu içerik sunucunun bulunduğu ülkede açık değil.',
+    'content.paid': 'Ücretli içerik indirilemez.',
+    'content.post.unavailable': 'Gönderi bulunamadı ya da kaldırılmış.',
+    'content.post.private': 'Bu gönderi gizli bir hesaba ait, indirilemez.',
+    'content.post.age': 'Yaş sınırlı gönderi, indirilemez.',
+    'content.too_long': 'Video, sunucuda izin verilen süreden uzun.',
+    'fetch.fail': 'İçerik alınamadı. Gönderi herkese açık mı? Biraz sonra yeniden dene.',
+    'fetch.critical': 'İçerik alınırken bir sorun çıktı. Biraz sonra yeniden dene.',
+    'fetch.empty': 'İndirilecek bir şey bulunamadı.',
+    'fetch.rate': 'Site şu an çok fazla istek aldığı için yanıt vermiyor. Birkaç dakika sonra yeniden dene.',
+    'fetch.short_link': 'Kısaltılmış bağlantı açılamadı. Tam bağlantıyı yapıştır.',
+    'rate_exceeded': 'Kısa sürede çok fazla indirme yapıldı. Biraz bekle.',
+    'capacity': 'Sunucu şu an meşgul. Biraz sonra yeniden dene.',
+    'timed_out': 'Sunucu zamanında yanıt vermedi. Yeniden dene.',
+    'youtube.login': 'YouTube bu sunucudan oturum açılmasını istiyor. Bir süre sonra yeniden dene.',
+    'youtube.decipher': 'YouTube şu an bu videonun indirilmesini engelliyor. Sunucu güncellenince düzelir.',
+    'youtube.no_matching_format': 'Bu kalitede bir sürüm yok. Başka bir kalite seç.',
+    'youtube.temporary_disabled': 'YouTube indirmesi sunucuda geçici olarak kapalı.',
+    'youtube.drm': 'Bu video korumalı (DRM); indirilemez.',
+    'auth.key.missing': 'Sunucu API anahtarı istiyor. Ayarlardaki anahtar kutusunu doldur.',
+    'auth.key.invalid': 'API anahtarı yanlış.',
+    'auth.key.not_found': 'API anahtarı sunucuda tanımlı değil.',
+    'auth.jwt.missing': 'Bu sunucu yalnızca kendi sitesinden kullanılabiliyor. Kendi sunucunu kur.',
+    'auth.turnstile.missing': 'Bu sunucu yalnızca kendi sitesinden kullanılabiliyor. Kendi sunucunu kur.'
+  };
+  function hataMetni(kod) {
+    kod = String(kod || '').replace(/^error\.api\./, '');
+    if (HATA[kod]) return HATA[kod];
+    var genel = Object.keys(HATA).filter(function (k) { return kod.indexOf(k) === 0; })[0];
+    return genel ? HATA[genel] : 'İndirme başarısız oldu (' + esc(kod || 'bilinmeyen hata') + ').';
+  }
+
+  function istek(govde) {
+    var h = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
+    if (ayar.anahtar) h.Authorization = 'Api-Key ' + ayar.anahtar.trim();
+    return fetch(sunucuAdresi(), { method: 'POST', headers: h, body: JSON.stringify(govde) }).then(function (r) {
+      return r.json().catch(function () { throw new Error('Sunucu anlaşılır bir yanıt vermedi (' + r.status + ').'); });
+    });
+  }
+  function dosyaIndir(url, ad) {
+    /* sunucu dosyayı "ek" olarak gönderdiği için tarayıcı indirmeye başlar */
+    var a = document.createElement('a');
+    a.href = url;
+    if (ad) a.download = ad;
+    a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function gecmiseEkle(kayit) {
+    var g = oku(GECMIS_ANAHTARI, []);
+    g.unshift(kayit);
+    yaz(GECMIS_ANAHTARI, g.slice(0, 12));
+    gecmisCiz();
+  }
+  function gecmisCiz() {
+    var g = oku(GECMIS_ANAHTARI, []);
+    $('gecmisKart').classList.toggle('gizli', !g.length);
+    $('gecmis').innerHTML = g.map(function (k, i) {
+      var ad = k.p === 'ig' ? 'Instagram' : k.p === 'yt' ? 'YouTube' : 'Bağlantı';
+      return '<li><span><b>' + ad + ':</b> ' + esc(k.ad || k.url) + '</span><button type="button" data-i="' + i + '">Yeniden</button></li>';
+    }).join('');
+  }
+  $('gecmis').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]');
+    if (!b) return;
+    var k = oku(GECMIS_ANAHTARI, [])[+b.dataset.i];
+    if (!k) return;
+    $('baglanti').value = k.url; platformGoster();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = baglantiAyikla($('baglanti').value);
+    $('baglanti').value = url;
+    $('sonuc').innerHTML = '';
+    if (!/^https?:\/\//i.test(url)) { durum('durum', 'kotu', 'Önce bir Instagram ya da YouTube bağlantısı yapıştır.'); return; }
+    if (!sunucuAdresi()) {
+      durum('durum', 'uyari', '<b>Önce indirme sunucusunu ayarla.</b> Aşağıdaki adımları bir kez yapman yeterli.');
+      $('kurulum').open = true;
+      $('kurulum').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    var p = platform(url), sesMi = p !== 'ig' && $('ses').checked;
+    var btn = $('indirBtn');
+    btn.disabled = true;
+    durum('durum', 'bekle', p === 'yt' ? 'YouTube videosu hazırlanıyor…' : 'Hazırlanıyor…');
+    istek({ url: url, videoQuality: $('kalite').value, downloadMode: sesMi ? 'audio' : 'auto', audioFormat: 'mp3',
+      filenameStyle: 'pretty', youtubeVideoCodec: 'h264', alwaysProxy: true }).then(function (r) {
+      btn.disabled = false;
+      if (r.status === 'tunnel' || r.status === 'redirect' || r.status === 'stream') {
+        dosyaIndir(r.url, r.filename);
+        durum('durum', 'iyi', '<b>İndirme başladı.</b> Dosya <b>Dosyalar › İndirilenler</b>\'e gelir. Videoyu Fotoğraflar\'a almak için dosyayı açıp paylaş › <b>Videoyu Kaydet</b>.');
+        $('sonuc').innerHTML = '<div class="alan" style="margin-top:12px"><a class="dugme ikincil" href="' + esc(r.url) + '" ' + (r.filename ? 'download="' + esc(r.filename) + '"' : '') + ' target="_blank" rel="noopener">İndirme başlamadıysa buraya dokun</a></div>';
+        gecmiseEkle({ url: url, p: p, ad: r.filename || '', t: Date.now() });
+      } else if (r.status === 'picker') {
+        durum('durum', 'iyi', '<b>Bu gönderide ' + r.picker.length + ' parça var.</b> İstediğini indir.');
+        var h = '<div class="alan" style="margin-top:12px"><button class="dugme vurgu tam" type="button" id="hepsi">Hepsini indir</button></div><div class="ogeler">';
+        r.picker.forEach(function (o, i) {
+          var foto = o.type === 'photo';
+          h += '<div class="oge"><div class="resim"' + (o.thumb || foto ? ' style="background-image:url(\'' + esc(o.thumb || o.url) + '\')"' : '') + '>' + (o.thumb || foto ? '' : IKON.video) + '</div>' +
+            '<a class="dugme ikincil" href="' + esc(o.url) + '" download target="_blank" rel="noopener">' + (foto ? 'Fotoğraf ' : 'Video ') + (i + 1) + '</a></div>';
+        });
+        h += '</div>';
+        if (r.audio) h += '<div class="alan" style="margin-top:12px"><a class="dugme ikincil tam" href="' + esc(r.audio) + '" download target="_blank" rel="noopener">Müziği indir</a></div>';
+        $('sonuc').innerHTML = h;
+        $('hepsi').addEventListener('click', function () {
+          var i = 0;
+          (function sonraki() { if (i >= r.picker.length) return; dosyaIndir(r.picker[i++].url); setTimeout(sonraki, 700); })();
+        });
+        gecmiseEkle({ url: url, p: p, ad: r.picker.length + ' parça', t: Date.now() });
+      } else if (r.status === 'error') {
+        durum('durum', 'kotu', hataMetni(r.error && r.error.code));
+      } else {
+        durum('durum', 'kotu', 'Sunucudan beklenmeyen bir yanıt geldi (' + esc(r.status) + ').');
+      }
+    }).catch(function (err) {
+      btn.disabled = false;
+      durum('durum', 'kotu', '<b>Sunucuya ulaşılamadı.</b> İnternet bağlantını ve aşağıdaki sunucu adresini kontrol et. ' + esc(err && err.message ? err.message : ''));
+    });
+  });
+
+  /* ayarlar */
+  function ayarlariGoster() {
+    $('sunucu').value = ayar.sunucu || '';
+    $('anahtarKodu').value = ayar.anahtar || '';
+    var kurulu = !!ayar.sunucu;
+    $('kurulumBaslik').textContent = kurulu ? 'İndirme sunucusu: ayarlı' : 'İndirme sunucusunu kur (bir kez)';
+    $('kurulum').open = !kurulu;
+    $('kurulumIcerik').style.display = '';
+  }
+  $('kaydet').addEventListener('click', function () {
+    ayar.sunucu = $('sunucu').value.trim();
+    ayar.anahtar = $('anahtarKodu').value.trim();
+    yaz(AYAR_ANAHTARI, ayar);
+    if (!ayar.sunucu) { durum('ayarDurum', 'uyari', 'Sunucu adresi silindi.'); ayarlariGoster(); return; }
+    durum('ayarDurum', 'bekle', 'Sunucu deneniyor…');
+    fetch(sunucuAdresi(), { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (j) {
+      var c = j && j.cobalt;
+      if (!c) throw new Error('cobalt yanıtı değil');
+      var hizmet = (c.services || []);
+      var ig = hizmet.indexOf('instagram') >= 0, yt = hizmet.indexOf('youtube') >= 0;
+      durum('ayarDurum', 'iyi', '<b>Sunucu çalışıyor</b> (cobalt ' + esc(c.version) + '). Instagram: ' + (ig ? 'açık' : 'kapalı') + ', YouTube: ' + (yt ? 'açık' : 'kapalı') + '.');
+      ayarlariGoster();
+      $('kurulum').open = true;
+    }).catch(function () {
+      durum('ayarDurum', 'kotu', '<b>Sunucuya ulaşılamadı.</b> Adresi kontrol et; sunucu yeni kurulduysa bir iki dakika bekleyip yeniden dene.');
+    });
+  });
+
+  /* paylaşımdan gelen bağlantı: indir.html?url=... */
+  try {
+    var q = new URLSearchParams(location.search);
+    var gelen = q.get('url') || q.get('text');
+    if (gelen) $('baglanti').value = baglantiAyikla(gelen);
+  } catch (e) {}
+  ayarlariGoster();
+  platformGoster();
+  gecmisCiz();
+})();
+</script>
+<script src="ronya-tema.js?v=17"></script>
+</body>
+</html>

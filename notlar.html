@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F5">
+<title>Notlar | Ronya Kimya</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="araclar/notlar.css?v=1">
+</head>
+<body>
+<div class="uyg" id="uyg">
+  <aside class="yan" id="yan" aria-label="Sayfalar">
+    <div class="yan-ust">
+      <a class="eve" href="index.html" aria-label="Ronya ana sayfasına dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><img src="icon.10.png" alt="">Ronya</a>
+      <button class="kapat" type="button" id="yanKapat" aria-label="Menüyü kapat">×</button>
+    </div>
+    <div class="yan-ad">Notlar</div>
+    <button class="yan-dugme" type="button" id="araBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Ara</button>
+    <button class="yan-dugme ana-dugme" type="button" id="yeniBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni sayfa</button>
+    <div class="yan-kaydir">
+      <div id="favoriKutu" class="gizli">
+        <div class="yan-baslik">Favoriler</div>
+        <ul class="agac" id="favoriler"></ul>
+      </div>
+      <div class="yan-baslik">Sayfalar <button type="button" id="yeniBtn2" aria-label="Yeni sayfa">+</button></div>
+      <ul class="agac" id="agac"></ul>
+    </div>
+    <div class="yan-alt">
+      <button class="yan-dugme" type="button" id="copBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>Çöp kutusu <span id="copSay"></span></button>
+      <button class="yan-dugme" type="button" id="yedekBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Yedek al</button>
+      <button class="yan-dugme" type="button" id="geriYukleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></svg>Yedekten yükle</button>
+      <input type="file" id="yedekDosya" accept=".json,application/json" class="gizli">
+      <p class="yan-not">Notların bu cihazda saklanır. Ara sıra <b>Yedek al</b>. Başka bir cihaza geçince o yedeği orada yükle.</p>
+    </div>
+  </aside>
+  <div class="perde" id="perde"></div>
+
+  <main class="ana" id="ana">
+    <header class="ust" id="ust">
+      <button class="simge menu-ac" type="button" id="menuAc" aria-label="Sayfalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="yol" id="yol"></nav>
+      <span class="kayit" id="kayit"></span>
+      <button class="simge" type="button" id="sayfaMenuBtn" aria-label="Sayfa menüsü"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg></button>
+    </header>
+    <div id="sayfaAlani">
+      <div class="kapak gizli" id="kapak"></div>
+      <div class="belge-ic">
+        <button class="ikon-dugme" type="button" id="ikonBtn" aria-label="Simge seç">📄</button>
+        <h1 class="sayfa-baslik" id="baslik" contenteditable="true" spellcheck="true" data-ph="Başlıksız"></h1>
+        <div class="sablonlar gizli" id="sablonlar"></div>
+        <div class="belge" id="belge" contenteditable="true" spellcheck="true"></div>
+      </div>
+    </div>
+    <div class="bos-ekran gizli" id="bosEkran">
+      <h2>Henüz sayfa yok</h2>
+      <p>Ders planlarını, yapılacaklarını, fikirlerini burada sayfalar ve alt sayfalar hâlinde düzenle.</p>
+      <button class="yan-dugme ana-dugme" style="justify-content:center;width:auto;margin:16px auto;border:1.5px solid #D9D0C7" type="button" id="ilkSayfaBtn">İlk sayfanı oluştur</button>
+    </div>
+  </main>
+
+  <div class="arac gizli" id="arac" role="toolbar" aria-label="Biçimlendirme"></div>
+  <input type="file" id="resimDosya" accept="image/*" class="gizli">
+</div>
+<script src="araclar/notlar.js?v=1"></script>
+</body>
+</html>

@@ -2957,7 +2957,10 @@
     var kayitB = r.kaynaklar.querySelector('[data-kaynak="kayit"]'); if (kayitB) kayitB.hidden = !og && !yv;
     var kaynakAlan = r.kaynaklar.parentNode; if (kaynakAlan && kaynakAlan.classList.contains('alan')) kaynakAlan.hidden = !og && !yv;
     if (r.studyoAc) r.studyoAc.hidden = !og || this.opt.studyo === false;
-    ['gorunumAlan', 'indirKart', 'indirDugme'].forEach(function (k) { if (r[k]) r[k].hidden = !og; }); // video ve ses üretimi öğretmen araçlarıdır
+    if (r.gorunumAlan) r.gorunumAlan.hidden = !og; // köşedeki öğretmen görüntüsü öğretmen aracıdır
+    // İndirme (ses/video) kişisel araçta PDF gibi her zaman açık
+    if (r.indirKart) r.indirKart.hidden = false;
+    if (r.indirDugme) r.indirDugme.hidden = false;
     r.ogrSesNot.hidden = og;
     if (!og) r.ogrSesNot.textContent = ayar.ikili ? 'Elif Hoca ve Kerem Hoca öğretmeninin seçtiği seslerle anlatır.' : 'Kadın ya da erkek sesi seçebilirsin; sesler öğretmeninin seçtiği doğal seslerdir.';
     if (og) this.ogrKartDoldur();

@@ -78,7 +78,7 @@
       sub: 'Kendini dene, eksiğini bul, düzenli çalış.',
       items: [
         ['URL:banka.html#/yanlislar', 'Deneme ve yanlışlarım', 'Karma deneme sınavı, net hesabı ve yanlış yaptığın soruların tekrarı.', 'target'],
-        ['URL:test.html', 'Konu testleri', 'Konu ve soru sayısını seç, testi çöz.', 'list'],
+        ['URL:test.html', 'Konu testleri', 'Konu ve soru sayısını seç, testi çöz. Kendi sorunu kimya yazımı, geometri ve deney şekliyle ekle.', 'list'],
         ['quiz', 'Element testi', 'Sembol ve isim eşleştirme. Yanlış yaptıkların takip edilir.', 'symbol'],
         ['flashcard', 'Bilgi kartları', 'Kimyasal bileşik kartlarıyla tekrar yap.', 'cards'],
         ['yks', 'YKS geri sayım', "TYT ve AYT'ye kalan süre.", 'clock'],
@@ -89,8 +89,9 @@
         ['EXT:https://yokatlas.yok.gov.tr/', 'YÖK Atlas', 'Üniversite ve bölüm bilgileri. Yeni sekmede açılır.', 'cap']
       ] },
     { id: 'rk-arac', title: 'Araçlar', color: 'karbon',
-      sub: 'Not al, şifreli PDF ve ZIP aç, video ve fotoğraf indir.',
+      sub: 'Not al, şekil çiz, şifreli PDF ve ZIP aç, video ve fotoğraf indir.',
       items: [
+        ['URL:sekil.html', 'Şekil çizici', 'Kalemle kabaca çiz, şekil düzelsin: geometri ve hazır deney düzenekleri. Resim olarak kaydet.', 'draw'],
         ['URL:notlar.html', 'Notlar', 'Notion gibi sayfa ve alt sayfalar, yapılacaklar, tablo, şablonlar. Notların bu cihazda saklanır.', 'note'],
         ['URL:pdf-kilit.html', 'Şifreli PDF aç', 'Şifreli ya da kilitli PDF’in kilidini kaldır, şifresiz kopyasını kaydet.', 'lock'],
         ['URL:zip.html', 'ZIP aç', 'ZIP içindeki fotoğraf, video ve belgeleri gör, tek tek ya da hepsini kaydet.', 'zip'],
@@ -113,6 +114,7 @@
     scale: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
     balance: '<path d="M3 12h11M11 8.5 14.5 12 11 15.5M18.5 9v6M15.5 12h6"/>',
     piston: '<path d="M5 3v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3M5 9h14M12 3v6"/>' + DOT(9, 14) + DOT(14.5, 13) + DOT(12, 17),
+    draw: '<path d="M4 20l4.4-1.1L19 8.3a2.1 2.1 0 0 0-3-3L5.4 15.9 4 20z"/><path d="M14.6 6.7l3 3M13 20h7"/>',
     flask: '<path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3M7.4 15h9.2"/>',
     iso: '<circle cx="7" cy="12" r="4.5"/><circle cx="17" cy="12" r="4.5"/><path d="M7 10v4M5 12h4M15 12h4"/>',
     compare: '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><path d="M5.7 9h2M16.3 9h2M5.7 13h2M16.3 13h2"/>',

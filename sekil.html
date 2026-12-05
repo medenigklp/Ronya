@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F5">
+<title>Şekil Çizici | Ronya Kimya</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="araclar/arac.css?v=1">
+<style>
+.secim{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.secim{grid-template-columns:1fr}}
+.cizbtn{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer;min-height:170px;color:var(--ink)}
+.cizbtn:hover{border-color:var(--or);background:var(--orbg)}
+.cizbtn .ik{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--orbg)}
+.cizbtn.fen .ik{background:var(--blbg)}
+.cizbtn b{font:700 21px/1.15 var(--disp)}
+.cizbtn span{color:var(--ink2);font-size:15px;line-height:1.45}
+.ipucu{display:flex;gap:10px;align-items:flex-start;color:var(--ink2);font-size:15px;margin:14px 2px 0}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.galeri .sk{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:var(--ink)}
+.galeri .sk img{display:block;width:100%;height:120px;object-fit:contain;background:#fff;padding:8px}
+.galeri .sk small{display:block;padding:6px 10px 8px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px}
+.galeri .sk:hover{border-color:var(--or)}
+.bos{padding:22px;text-align:center;color:var(--ink3);border:1.5px dashed var(--line2);border-radius:12px}
+.menu{position:fixed;inset:0;z-index:9500;background:rgba(20,17,15,.5);display:flex;align-items:flex-end;justify-content:center}
+.menu .pano{width:min(560px,100%);background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;max-height:92vh;overflow:auto}
+@media (min-width:760px){.menu{align-items:center}.menu .pano{border-radius:20px}}
+.menu .pano img{display:block;max-width:100%;max-height:46vh;margin:0 auto;border:1px solid var(--line);border-radius:12px}
+.menu .izgara{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div class="rk-topbar"><a href="index.html"><img src="icon.10.png" alt="">Ronya Kimya</a><a class="rk-homebtn" href="index.html">Ana sayfa</a></div>
+
+<main class="sayfa">
+  <span class="ust-etiket">Araçlar</span>
+  <h1>Şekil çizici</h1>
+  <p class="giris">Kalemle kabaca çiz, şekil düzelsin; hazır deney düzeneklerini sürükle, büyüt, döndür. Çizdiğin şekli resim olarak kaydet, sorulara, sunumlara ve föylere ekle.</p>
+
+  <section class="kart">
+    <h2>Ne çizmek istersin?</h2>
+    <div class="secim">
+      <button class="cizbtn" type="button" data-ciz="geo"><span class="ik">📐</span><b>Geometri</b><span>Çizgi doğruya, kapalı çizim üçgen-dörtgene, yuvarlak çizim çembere döner. Açıortay, kenarortay, yükseklik, dik açı, çevrel ve iç teğet çember tek dokunuşla.</span></button>
+      <button class="cizbtn fen" type="button" data-ciz="fen"><span class="ik">🧪</span><b>Fen şekli</b><span>Beher, erlen, balon joje, büret, pistonlu kap, musluklu kaplar, tanecik ve atom modeli, elektroliz ve pil; eğik düzlem, makara, yay, devre elemanları, mercek ve ayna.</span></button>
+    </div>
+    <p class="ipucu">✒️ Kalemle çizerken avuç dokunuşları yok sayılır. Yazılarda H2O → H₂O, Cu^2+ → Cu²⁺ olur.</p>
+  </section>
+
+  <section class="kart">
+    <h2>Kayıtlı şekillerim</h2>
+    <div id="galeri"></div>
+  </section>
+</main>
+
+<script src="ronya-cizim.js?v=1"></script>
+<script>
+(function(){
+  'use strict';
+  var KEY='ronya_sekiller';
+  var $=function(id){ return document.getElementById(id); };
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  function liste(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+  function yaz(L){ try{ localStorage.setItem(KEY,JSON.stringify(L)); return true; }catch(e){ alert('Kaydedilemedi: cihazdaki yer dolmuş olabilir. Eski şekillerden birkaçını sil.'); return false; } }
+  function ciz(kind,eski){
+    var C=window.RZ_CIZIM; if(!C) return alert('Şekil çizici yüklenemedi; sayfayı yenile.');
+    (kind==='fen'?C.fenOpen:C.geoOpen)(eski?eski.spec:null,function(url,spec){
+      var L=liste(), now=new Date(), t=now.toLocaleDateString('tr-TR')+' '+now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+      if(eski){ L=L.map(function(x){ return x.id===eski.id?{id:x.id,kind:kind,spec:spec,img:url,t:t}:x; }); }
+      else L.unshift({id:Date.now(),kind:kind,spec:spec,img:url,t:t});
+      if(yaz(L)){ goster(); C.toast(eski?'Şekil güncellendi':'Şekil kaydedildi'); }
+    });
+    setTimeout(function(){ var b=document.querySelector('#geo [data-g="ok"],#fen [data-g="ok"]'); if(b) b.textContent='Kaydet'; },30);
+  }
+  function goster(){
+    var L=liste(), g=$('galeri');
+    if(!L.length){ g.innerHTML='<div class="bos">Henüz kayıtlı şekil yok. Yukarıdan bir çizim başlat.</div>'; return; }
+    g.innerHTML='<div class="galeri">'+L.map(function(x){ return '<button class="sk" type="button" data-id="'+x.id+'"><img alt="'+(x.kind==='fen'?'Fen şekli':'Geometri çizimi')+'" src="'+x.img+'"/><small>'+(x.kind==='fen'?'🧪 ':'📐 ')+esc(x.t||'')+'</small></button>'; }).join('')+'</div>';
+  }
+  function blob(url){ return fetch(url).then(function(r){ return r.blob(); }); }
+  function menu(x){
+    var m=document.createElement('div'); m.className='menu';
+    m.innerHTML='<div class="pano" role="dialog" aria-label="Şekil"><img alt="" src="'+x.img+'"/><div class="izgara">'+
+      '<button class="dugme vurgu" type="button" data-m="duz">✏️ Düzenle</button><button class="dugme ikincil" type="button" data-m="ind">⬇ İndir (PNG)</button>'+
+      '<button class="dugme ikincil" type="button" data-m="pay">Paylaş</button><button class="dugme ikincil" type="button" data-m="kop">Kopyala</button>'+
+      '<button class="dugme ikincil" type="button" data-m="sil" style="color:var(--rd)">Sil</button><button class="dugme ikincil" type="button" data-m="x">Kapat</button></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click',function(e){ if(e.target===m){ m.remove(); return; } var b=e.target.closest('[data-m]'); if(!b) return; var k=b.getAttribute('data-m'), C=window.RZ_CIZIM;
+      if(k==='x'){ m.remove(); return; }
+      if(k==='duz'){ m.remove(); ciz(x.kind,x); return; }
+      if(k==='ind'){ var a=document.createElement('a'); a.href=x.img; a.download=(x.kind==='fen'?'fen-sekli':'geometri')+'-'+x.id+'.png'; document.body.appendChild(a); a.click(); a.remove(); return; }
+      if(k==='pay'){ blob(x.img).then(function(bl){ var f=new File([bl],'sekil.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) return navigator.share({files:[f],title:'Şekil'}); throw new Error('paylaşım yok'); }).catch(function(){ C&&C.toast('Bu cihazda paylaşım açılamadı; İndir’i kullan',true); }); return; }
+      if(k==='kop'){ blob(x.img).then(function(bl){ return navigator.clipboard.write([new ClipboardItem({'image/png':bl})]); }).then(function(){ C&&C.toast('Şekil panoya kopyalandı'); }).catch(function(){ C&&C.toast('Kopyalanamadı; İndir’i kullan',true); }); return; }
+      if(k==='sil'){ if(!confirm('Bu şekil silinsin mi?')) return; yaz(liste().filter(function(y){ return y.id!==x.id; })); m.remove(); goster(); }
+    });
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-ciz]'); if(b){ ciz(b.getAttribute('data-ciz')); return; }
+    var s=e.target.closest('.galeri .sk'); if(s){ var id=+s.getAttribute('data-id'), x=liste().filter(function(y){ return y.id===id; })[0]; if(x) menu(x); } });
+  goster();
+})();
+</script>
+</body>
+</html>

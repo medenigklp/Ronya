@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F5">
+<title>Yedekle ve geri yükle | Ronya Kimya</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="araclar/yazitipi.css?v=1">
+<link rel="stylesheet" href="araclar/arac.css?v=1">
+<style>
+.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0 0}
+.sayilar div{background:#fff;padding:12px 14px}
+.sayilar b{display:block;font:700 22px/1.2 var(--disp)}
+.sayilar span{color:var(--ink3);font-size:14px}
+.satir{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.satir .dugme{flex:1 1 180px}
+.ipucu{margin:12px 0 0;padding-left:20px;color:var(--ink2)}
+.ipucu li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="rk-topbar"><a href="index.html"><img src="icon.10.png" alt="">Ronya Kimya</a><a class="rk-homebtn" href="index.html">Ana sayfa</a></div>
+<main class="sayfa">
+  <span class="ust-etiket">Araçlar</span>
+  <h1>Yedekle ve geri yükle</h1>
+  <p class="giris">Sesli ders kayıtların (kendi sesin, yüz videoların, fotoğrafın), notların, soru bankası ilerlemen, özel soruların ve ayarların yalnızca bu cihazın tarayıcısında duruyor. Yedeği Dosyalar'a ya da Drive'a kaydet; telefon değişince ya da veriler silinince buradan geri yükle.</p>
+
+  <section class="kart">
+    <h2>Yedek al</h2>
+    <p class="not">Hepsi tek bir .zip dosyasına girer. Dosya telefonunda hazırlanır, hiçbir yere gönderilmez.</p>
+    <p class="not" id="sonYedek"></p>
+    <div class="satir"><button class="dugme vurgu" type="button" id="yedekAl">Yedek al</button></div>
+    <div id="yedekDurum"></div>
+    <div class="sayilar gizli" id="yedekSayilar"></div>
+    <div class="satir gizli" id="yedekKaydet">
+      <button class="dugme vurgu gizli" type="button" id="yedekPaylas">Paylaş ya da Dosyalar'a kaydet</button>
+      <button class="dugme ikincil" type="button" id="yedekIndir">İndir</button>
+    </div>
+  </section>
+
+  <section class="kart">
+    <h2>Geri yükle</h2>
+    <p class="not">Yedekteki veriler bu cihaza yazılır. Aynı kayıtlar yedektekiyle değişir; yedekte olmayanlar silinmez.</p>
+    <label class="dosya-sec">
+      <input type="file" id="yedekDosya" accept=".zip,application/zip,application/x-zip-compressed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Yedek dosyasını seç</b>
+      <span>ronya-yedek-….zip</span>
+    </label>
+    <div id="yukleDurum"></div>
+    <div class="satir gizli" id="yukleSonra"><a class="dugme vurgu" href="index.html">Ronya'yı aç</a></div>
+  </section>
+
+  <section class="kart">
+    <h2>Verilerin silinmesin</h2>
+    <div id="kaliciDurum"></div>
+    <div class="satir gizli" id="kaliciSatir"><button class="dugme ikincil" type="button" id="kaliciYap">Kalıcı depolama iste</button></div>
+    <ul class="ipucu">
+      <li>iPhone'da Safari, 7 gün boyunca açmadığın sitelerin verisini silebiliyor. Ronya'yı <b>Ana Ekrana eklersen</b> (Paylaş → Ana Ekrana Ekle) bu olmuyor.</li>
+      <li>Yeni ses kaydı yaptığında ya da önemli bir değişiklikten sonra yeni bir yedek al.</li>
+      <li>Yedeğe bu cihazdaki medenigklp.github.io verilerinin hepsi girer (Ronya, kimyamed, testamed).</li>
+    </ul>
+  </section>
+</main>
+<script src="araclar/jszip.min.js"></script>
+<script src="araclar/yedek.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var Y = window.RonyaYedek, sonBlob = null, sonAd = '';
+  function durum(el, tur, metin) { $(el).innerHTML = metin ? '<div class="durum ' + tur + '"><span>' + metin + '</span></div>' : ''; }
+  function boyut(n) { return n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function tarihYaz(iso) { try { return new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
+  function sonYedekGoster() {
+    var t = Y.sonYedek();
+    $('sonYedek').textContent = t ? 'Son yedek: ' + tarihYaz(t) + '.' : 'Bu cihazda henüz yedek alınmadı.';
+  }
+  sonYedekGoster();
+
+  $('yedekAl').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    $('yedekKaydet').classList.add('gizli'); $('yedekSayilar').classList.add('gizli');
+    Y.yedekAl(function (m) { durum('yedekDurum', 'bilgi', m); }).then(function (s) {
+      sonBlob = s.blob; sonAd = s.ad;
+      Y.sonYedek(new Date().toISOString()); sonYedekGoster();
+      Y.kalici(!/Firefox\//.test(navigator.userAgent));
+      $('yedekSayilar').innerHTML = '<div><b>' + s.sayilar.anahtar + '</b><span>ayar ve ilerleme kaydı</span></div><div><b>' + s.sayilar.kayit + '</b><span>ses, video ve not kaydı</span></div><div><b>' + boyut(s.blob.size) + '</b><span>yedek dosyası</span></div>';
+      $('yedekSayilar').classList.remove('gizli');
+      durum('yedekDurum', 'iyi', 'Yedek hazır: <b>' + s.ad + '</b>. Kaydetmek için aşağıdaki düğmeye bas.');
+      var dosya = typeof File !== 'undefined' ? new File([s.blob], s.ad, { type: 'application/zip' }) : null;
+      var paylasilir = !!(dosya && navigator.canShare && navigator.canShare({ files: [dosya] }));
+      $('yedekPaylas').classList.toggle('gizli', !paylasilir);
+      $('yedekKaydet').classList.remove('gizli');
+    }).catch(function (e) {
+      durum('yedekDurum', 'kotu', 'Yedek alınamadı: ' + (e && e.message ? e.message : e));
+    }).then(function () { b.disabled = false; });
+  });
+  $('yedekPaylas').addEventListener('click', function () {
+    if (!sonBlob) return;
+    navigator.share({ files: [new File([sonBlob], sonAd, { type: 'application/zip' })], title: 'Ronya yedeği' }).catch(function () {});
+  });
+  $('yedekIndir').addEventListener('click', function () {
+    if (!sonBlob) return;
+    var a = document.createElement('a'), u = URL.createObjectURL(sonBlob);
+    a.href = u; a.download = sonAd; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+  });
+
+  $('yedekDosya').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    if (!confirm('Bu yedek bu cihaza yüklensin mi? Aynı kayıtlar yedektekiyle değişecek.')) return;
+    $('yukleSonra').classList.add('gizli');
+    Y.geriYukle(f, function (m) { durum('yukleDurum', 'bilgi', m); }).then(function (s) {
+      durum('yukleDurum', 'iyi', 'Geri yüklendi (' + tarihYaz(s.tarih) + ' tarihli yedek): ' + s.sayilar.anahtar + ' ayar ve ilerleme kaydı, ' + s.sayilar.kayit + ' ses, video ve not kaydı. Ronya\'yı açınca hepsi yerinde olur.');
+      $('yukleSonra').classList.remove('gizli');
+    }).catch(function (e) {
+      durum('yukleDurum', 'kotu', 'Geri yüklenemedi: ' + (e && e.message ? e.message : e));
+    });
+  });
+
+  function kaliciGoster(p) {
+    Y.kullanim().then(function (k) {
+      var kul = k && k.usage ? ' Bu cihazda Ronya yaklaşık ' + boyut(k.usage) + ' yer kullanıyor.' : '';
+      if (p === true) durum('kaliciDurum', 'iyi', 'Kalıcı depolama açık: tarayıcı yer açmak için bu verileri kendiliğinden silmez.' + kul);
+      else if (p === false) durum('kaliciDurum', 'uyari', 'Kalıcı depolama kapalı: tarayıcı yer darlığında bu verileri silebilir.' + kul);
+      else durum('kaliciDurum', 'bilgi', 'Bu tarayıcı kalıcı depolama bilgisini vermiyor; düzenli yedek almak en güvenlisi.' + kul);
+      $('kaliciSatir').classList.toggle('gizli', p !== false);
+    });
+  }
+  Y.kalici(false).then(kaliciGoster);
+  $('kaliciYap').addEventListener('click', function () { Y.kalici(true).then(kaliciGoster); });
+})();
+</script>
+<script src="ronya-tema.js?v=18"></script>
+</body>
+</html>

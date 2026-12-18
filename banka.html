@@ -8,9 +8,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="araclar/yazitipi.css?v=1">
 <style>
 :root{
   --paper:#FBF8F5; --card:#FFFFFF; --soft:#F4EFEA; --line:#E7E0D9; --line2:#D9D0C7;
@@ -293,14 +291,17 @@ h2.rb-h2{font:700 clamp(22px,3vw,28px)/1.15 var(--disp);letter-spacing:-.02em;ma
    =================================================================== */
 (function(){
 'use strict';
-var SURUM = 'b4';
+var SURUM = 'b5';
 var SINIFLAR = [
-  {id:'9',   no:'9',  ad:'9. Sınıf',  alt:'Maarif modeli', dosya:'banka/s9.js',  c:'c9'},
-  {id:'10',  no:'10', ad:'10. Sınıf', alt:'Maarif modeli', dosya:'banka/s10.js', c:'c10'},
-  {id:'11',  no:'11', ad:'11. Sınıf', alt:'Maarif modeli', dosya:'banka/s11.js', c:'c11'},
-  {id:'12m', no:'12', ad:'12. Sınıf', alt:'Maarif modeli', dosya:'banka/s12m.js', c:'c12m'},
-  {id:'12e', no:'12', ad:'12. Sınıf · AYT', alt:'2018 öğretim programı', dosya:'banka/s12e.js', c:'c12e'}
+  {id:'9',   no:'9',  ad:'9. Sınıf',  alt:'Maarif modeli', dosya:'banka/s9.js',  c:'c9',   n:802},
+  {id:'10',  no:'10', ad:'10. Sınıf', alt:'Maarif modeli', dosya:'banka/s10.js', c:'c10',  n:719},
+  {id:'11',  no:'11', ad:'11. Sınıf', alt:'Maarif modeli', dosya:'banka/s11.js', c:'c11',  n:799},
+  {id:'12m', no:'12', ad:'12. Sınıf', alt:'Maarif modeli', dosya:'banka/s12m.js', c:'c12m', n:1042},
+  {id:'12e', no:'12', ad:'12. Sınıf · AYT', alt:'2018 öğretim programı', dosya:'banka/s12e.js', c:'c12e', n:1365}
 ];
+/* n: sınıftaki test sorusu sayısı. Ana sayfa bunu ve kayıttaki sayıyı kullanır; böylece
+   ilerleme çubukları için bütün sınıfların soruları (3,5 MB) indirilmez. Sınıf dosyası
+   yüklenince gerçek sayı kaydedilir, bu yüzden sayı eskise de kendiliğinden düzelir. */
 var VERI = {};          // sınıf id → veri
 var KONU = {};          // konu id → {sinif, tema, konu}
 var SORU = {};          // soru id → {konuId, i}
@@ -331,6 +332,8 @@ function sinifBul(id){ for (var i=0;i<SINIFLAR.length;i++) if (SINIFLAR[i].id===
 window.RB = {
   ekle: function(v){
     VERI[v.sinif] = v;
+    var top = 0; v.temalar.forEach(function(t){ t.konular.forEach(function(k){ top += (k.soru||[]).length; }); });
+    K.top = K.top || {}; if (K.top[v.sinif] !== top) { K.top[v.sinif] = top; kaydet(); }
     v.temalar.forEach(function(t, ti){
       t.konular.forEach(function(k, ki){
         k.sinif = v.sinif; k.tema = t; k.sira = ki;
@@ -360,6 +363,12 @@ function konuIstat(k){
   var n = (k.soru||[]).length, coz = 0, d = 0;
   (k.soru||[]).forEach(function(s){ var r = K.q[s.id]; if (r){ coz++; if (r.l) d++; } });
   return {n:n, coz:coz, d:d};
+}
+function sinifOzet(sid){
+  var coz = 0, d = 0;
+  Object.keys(K.q).forEach(function(id){ if (id.split('-')[0] === sid){ coz++; if (K.q[id].l) d++; } });
+  var s = sinifBul(sid), n = VERI[sid] ? sinifIstat(VERI[sid]).n : ((K.top && K.top[sid]) || (s && s.n) || 0);
+  return {n:n, coz:Math.min(coz, n || coz), d:d};
 }
 function sinifIstat(v){
   var n=0, coz=0, d=0;
@@ -407,13 +416,11 @@ function anaSayfa(){
   h += '<a class="arac" href="#/yanlislar"><i>'+IKON.tekrar+'</i><span><b>Yanlışlarım</b><span>Yanlış yaptığın soruları tekrar çöz; doğru yaptıkça listeden düşer.</span></span></a>';
   h += '</div></div>';
   app.innerHTML = h;
-  hepsiniYukle().then(function(){
-    $$('.bar-yer').forEach(function(el){
-      var v = VERI[el.getAttribute('data-s')];
-      if (!v){ el.innerHTML = '<div class="barlbl"><span>Hazırlanıyor</span></div>'; return; }
-      var i = sinifIstat(v);
-      el.innerHTML = '<div class="bar">'+'<i style="width:'+yuzde(i.coz,i.n)+'%"></i></div><div class="barlbl"><span>'+i.coz+' / '+i.n+' soru</span><span>'+(i.coz?yuzde(i.d,i.coz)+'% doğru':'')+'</span></div>';
-    });
+  /* İlerleme kayıttan hesaplanır; sınıfların soruları burada indirilmez (açılış hızı) */
+  $$('.bar-yer').forEach(function(el){
+    var i = sinifOzet(el.getAttribute('data-s'));
+    if (!i.n){ el.innerHTML = '<div class="barlbl"><span>Hazırlanıyor</span></div>'; return; }
+    el.innerHTML = '<div class="bar">'+'<i style="width:'+yuzde(i.coz,i.n)+'%"></i></div><div class="barlbl"><span>'+i.coz+' / '+i.n+' soru</span><span>'+(i.coz?yuzde(i.d,i.coz)+'% doğru':'')+'</span></div>';
   });
 }
 
@@ -451,6 +458,10 @@ function konuSayfa(kid, sekme){
   yukle(sid).then(function(v){
     var k = KONU[kid]; if (!k) return sinifSayfa(sid);
     var s = sinifBul(sid);
+    try { /* ana sayfadaki "Sık kullandıkların" için */
+      var ku = JSON.parse(localStorage.getItem('ronya_kullanim')) || {}, ka = 'URL:banka.html#/k/' + encodeURIComponent(kid), kr = ku[ka] || [0, 0];
+      kr[0]++; kr[1] = Date.now(); kr[2] = k.ad; ku[ka] = kr; localStorage.setItem('ronya_kullanim', JSON.stringify(ku));
+    } catch (e) {}
     document.title = k.ad + ' · ' + s.ad;
     var tum = []; v.temalar.forEach(function(t){ tum = tum.concat(t.konular); });
     var idx = tum.indexOf(k), onceki = tum[idx-1], sonraki = tum[idx+1];
@@ -847,12 +858,25 @@ $('#yaziBtn').onclick = function(){
 yonlendir();
 })();
 </script>
-<script src="sesli-studyo.js"></script>
-<script src="sesli-kalem.js"></script>
-<script src="sesli-sunum.js"></script>
-<script src="sesli-ses.js"></script>
-<script src="sesli-video.js"></script>
-<script src="sesli-ders.js"></script>
+<script>
+/* Sesli ders dosyaları (yaklaşık 750 KB) sayfa açıldıktan sonra yüklenir: ana sayfa beklemeden görünür.
+   Sıra korunur (async=false). Hazır olunca window.__sesliHazir çözülür. */
+(function () {
+  var dosyalar = ['sesli-studyo.js', 'sesli-kalem.js', 'sesli-sunum.js', 'sesli-ses.js', 'sesli-video.js', 'sesli-ders.js'];
+  window.__sesliHazir = new Promise(function (ok) {
+    function yukle() {
+      var kalan = dosyalar.length;
+      dosyalar.forEach(function (f) {
+        var s = document.createElement('script'); s.src = f; s.async = false;
+        s.onload = s.onerror = function () { if (--kalan === 0) ok(!!window.SesliDers); };
+        document.body.appendChild(s);
+      });
+    }
+    if (document.readyState === 'complete') setTimeout(yukle, 0);
+    else window.addEventListener('load', function () { setTimeout(yukle, 0); });
+  });
+})();
+</script>
 <script src="ronya-tema.js?v=9"></script>
 </body>
 </html>

@@ -356,7 +356,7 @@
   K.pdfYukle = function () { // pdf.js yalnız PDF açılınca yüklenir; bir kaynak açılmazsa ötekisi denenir
     if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
     if (pdfSoz) return pdfSoz;
-    pdfSoz = ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/'].reduce(function (zincir, kok) {
+    pdfSoz = ['araclar/pdfjs/', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/'].reduce(function (zincir, kok) {
       return zincir.catch(function () {
         return new Promise(function (ok, red) {
           var sc = document.createElement('script'), zaman = setTimeout(function () { red(new Error('zaman aşımı')); }, 20000);

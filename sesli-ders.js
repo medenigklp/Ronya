@@ -1632,12 +1632,12 @@
     { id: 'duz', ad: 'Düz yazı', aile: 'system-ui', css: null, olcek: 0.72 }
   ];
   var yuklenenYazi = {};
-  function yaziYukle(y) {
-    if (!y.css || yuklenenYazi[y.id]) return;
-    yuklenenYazi[y.id] = 1;
+  function yaziYukle(y) { // el yazısı tipleri siteyle gelir (araclar/yazitipi-tahta.css): internetsiz de çalışır
+    if (!y.css || yuklenenYazi.tahta) return;
+    yuklenenYazi.tahta = 1;
     try {
       var l = document.createElement('link'); l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=' + y.css + '&display=swap';
+      l.href = 'araclar/yazitipi-tahta.css?v=1';
       document.head.appendChild(l);
     } catch (e) {}
   }
@@ -4524,7 +4524,7 @@
   function lameYukle() { // MP3 kodlayıcı yalnız gerektiğinde yüklenir; yüklenemezse dosya WAV olur
     if (window.lamejs && window.lamejs.Mp3Encoder) return Promise.resolve(window.lamejs);
     if (lameSoz) return lameSoz;
-    lameSoz = ['https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js'].reduce(function (zincir, u) {
+    lameSoz = ['araclar/lame.min.js', 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js'].reduce(function (zincir, u) {
       return zincir.catch(function () {
         return new Promise(function (ok, red) {
           var sc = document.createElement('script'), zaman = setTimeout(function () { red(new Error('zaman aşımı')); }, 15000);

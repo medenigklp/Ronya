@@ -544,7 +544,14 @@ function ornekKutu(x, no){
   return '<div class="ornek"><div class="etiket">Çözümlü örnek '+no+'</div><div class="metin">'+x.s+'</div><button class="cozum-btn" type="button">Çözümü göster</button><div class="cozum" hidden>'+x.c+'</div></div>';
 }
 function cozumBagla(ic){
-  $$('.cozum-btn', ic).forEach(function(b){ b.onclick = function(){ var c=b.nextElementSibling; c.hidden=!c.hidden; b.textContent=c.hidden?'Çözümü göster':'Çözümü gizle'; }; });
+  $$('.cozum-btn', ic).forEach(function(b){ b.onclick = function(){
+    /* Düğmeyle çözüm kutusunun arasına başka düğmeler girebilir (ör. "Bu örneği sesli anlat"):
+       hemen yandakini değil, ilk .cozum kutusunu aç/kapat */
+    var c = b.nextElementSibling;
+    while (c && !c.classList.contains('cozum')) c = c.nextElementSibling;
+    if (!c) return;
+    c.hidden = !c.hidden; b.textContent = c.hidden ? 'Çözümü göster' : 'Çözümü gizle';
+  }; });
 }
 function anlatimOrnekli(k){
   var html = k.anlatim || '<div class="bos">Anlatım hazırlanıyor.</div>';

@@ -40,6 +40,8 @@ Karşılıklı anlatımda Elif Hoca bir kadın sesiyle, Kerem Hoca bir erkek ses
 
 **Öğretmen modu:** öğretmen bağlantısı (`…#ogretmen=<anahtar>`) bir kez açılınca o tarayıcıda öğretmen modu açılır; Ronya ile kimyamed aynı adreste (medenigklp.github.io) olduğu için ikisinde birden geçerlidir. Bağlantı yerine Ayarlar'ın altındaki **Öğretmen girişi**'ne anahtar da yazılabilir. Kodda anahtarın kendisi yoktur, yalnızca SHA-256 özeti vardır. Anahtar kimseyle paylaşılmamalı.
 
+**Anahtarı değiştirmek:** yeni anahtarın SHA-256 özeti iki yere yazılır: Cloudflare → Workers & Pages → sesli-ders → Settings → Variables and Secrets → `OGRETMEN_OZET` (Type: Text) ve sitelerdeki `sesli-ders.js`'te `OGRETMEN_OZET` (Ronya ve kimyamed). Eski anahtarı saklayan cihazlar sayfayı açınca kendiliğinden çıkış yapar; yeni bağlantı bir kez açılınca öğretmen modu yeniden açılır. Anahtar uzun ve rastgele olduğu için (100 bit) özetin herkese açık depoda durması sorun değildir.
+
 **Öğrenci seslerini değiştirmek:** öğretmen modunda Ayarlar → **Öğrenci sesleri** → kadın ve erkek sesini seç → **Kaydet**. Seçim ses servisinde saklanır ve bütün öğrencilere hemen geçer. Bunun için ses servisinin 3. sürümü gerekir (`/ayar` adresi): Cloudflare → Workers & Pages → sesli-ders → Edit code → `ses-servisi.js`'in yeni hâlini yapıştır → Deploy. Yeni gizli değişken gerekmez. Servis güncellenmeden önce öğrenciler `bulut.json`'daki `ogrenci` seslerini duyar.
 
 # Kendi sesin (öğretmenin kopya sesi)

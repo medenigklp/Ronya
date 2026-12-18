@@ -399,6 +399,10 @@
     else if (f.hal === '(g)' && GAZ_ADI[f.govde]) ad = GAZ_ADI[f.govde];
     else ad = MOLEKUL[f.govde] || tuzAdi(f.govde) || harfle(f.govde);
     var hal = { '(suda)': ' suda', '(aq)': ' suda', '(k)': ' katı', '(s)': ' sıvı', '(g)': ' gaz' }[f.hal] || '';
+    if (f.hal === '(g)' && !f.yuk) { // "oksijen gazı gaz" değil "oksijen gazı"; "karbondioksit gazı"; H2O(g) "su buharı"
+      if (f.govde === 'H2O') { ad = 'su buharı'; hal = ''; }
+      else hal = /gazı$/.test(ad) ? '' : ' gazı';
+    }
     return (f.kat ? f.kat + ' ' : '') + ad + hal;
   }
   function sozcukAyir(tok) {

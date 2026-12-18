@@ -1045,6 +1045,7 @@ function nav(id){
   if (id === 'lab3d') { setTimeout(function(){ initLab3dPage(); }, 100); }
   if (id === 'flashcard') { setTimeout(function(){ updateCardUI(); }, 50); }
   if (id === 'cozelti') { setTimeout(function(){ drawCoz(); }, 50); }
+  if (id === 'bagSim') { setTimeout(function(){ if (typeof startBagSim === 'function') startBagSim(); }, 60); }
   var mn=document.getElementById('mn');
   if(mn) mn.style.display='none';
   for(var i=0;i<SCREENS.length;i++){
@@ -3003,16 +3004,16 @@ setTimeout(function() {
         <div class="card">
           <div class="slbl">İncelemek İstediğiniz Tür</div>
           <select class="sel" id="bag-molecule" onchange="startBagSim()">
-            <option value="H2O">H₂O (Polar Kovalent - Kırık Doğru)</option>
-            <option value="NH3">NH₃ (Polar Kovalent - Üçgen Piramit)</option>
-            <option value="CH4">CH₄ (Polar Kovalent - Düzgün Dörtyüzlü)</option>
-            <option value="BH3">BH₃ (Polar Kovalent - Düzlem Üçgen)</option>
-            <option value="BeH2">BeH₂ (Polar Kovalent - Doğrusal)</option>
+            <option value="H2O">H₂O (Polar Molekül - Kırık Doğru)</option>
+            <option value="NH3">NH₃ (Polar Molekül - Üçgen Piramit)</option>
+            <option value="CH4">CH₄ (Apolar Molekül - Düzgün Dörtyüzlü)</option>
+            <option value="BH3">BH₃ (Apolar Molekül - Düzlem Üçgen)</option>
+            <option value="BeH2">BeH₂ (Apolar Molekül - Doğrusal)</option>
             <option value="H2">H₂ (Apolar Kovalent - Tekli Bağ)</option>
             <option value="O2">O₂ (Apolar Kovalent - İkili Bağ)</option>
             <option value="N2">N₂ (Apolar Kovalent - Üçlü Bağ)</option>
-            <option value="CO2">CO₂ (Apolar Kovalent - İkili Bağlar)</option>
-            <option value="HCN">HCN (Polar Kovalent - Üçlü Bağ)</option>
+            <option value="CO2">CO₂ (Polar Bağlar, Apolar Molekül - Doğrusal)</option>
+            <option value="HCN">HCN (Polar Molekül - Üçlü Bağ)</option>
             <option value="HF">HF (Polar Kovalent - Tekli Bağ)</option>
             <option value="C2H6">C₂H₆ (Etan)</option>
             <option value="C2H4">C₂H₄ (Eten)</option>
@@ -3434,7 +3435,7 @@ function startBagSim() {
       if (p>=1 && bagViewMode==='lewis'){ ePair(lx,cy,Math.PI,20,'#f59e0b'); ePair(rx,cy,0,20,'#f59e0b'); }
 
     } else if (mol === "CO2") {
-      title.textContent = "CO₂ - Apolar Kovalent, 2 İkili Bağ (Doğrusal, 180°)";
+      title.textContent = "CO₂ - Polar Kovalent Bağlar, Apolar Molekül, 2 İkili Bağ (Doğrusal, 180°)";
       var lx=cx-70*p, rx=cx+70*p;
       bondLine(cx,cy,lx,cy,2); bondLine(cx,cy,rx,cy,2);
       atomNode(ctx, lx, cy, 22, "O", "#ff6b6b"); atomNode(ctx, rx, cy, 22, "O", "#ff6b6b");

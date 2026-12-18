@@ -216,10 +216,24 @@
   }
 
   function initPortal(){
-    // \u00d6nce Google E-Tablosu'ndan g\u00fcncel veriyi \u00e7ek, sonra sayfay\u0131 \u00e7iz
-    Promise.all([loadHaftanin(), loadCarousel(), loadGaleri()]).then(tryRenderMultipleTimes).catch(tryRenderMultipleTimes);
-    // Veri \u00e7ok yava\u015f gelirse/hi\u00e7 gelmezse bile en ge\u00e7 1sn sonra yedek i\u00e7erikle g\u00f6ster
-    setTimeout(tryRenderMultipleTimes, 1200);
+    // Duyuru, haftanın sorusu ve galeri ana sayfanın sonunda: Google E-Tablosu ancak bölüm
+    // ekrana yaklaşınca indirilir (açılışta 3 dosya indirilmesin)
+    var basladi = false, deneme = 0;
+    function basla(){
+      if (basladi) return; basladi = true;
+      Promise.all([loadHaftanin(), loadCarousel(), loadGaleri()]).then(tryRenderMultipleTimes).catch(tryRenderMultipleTimes);
+      setTimeout(tryRenderMultipleTimes, 1200);
+    }
+    function gozle(){
+      var kap = document.querySelector('#s-home .rk-portal');
+      if (!kap) { if (++deneme < 20) setTimeout(gozle, 300); else basla(); return; }
+      if (!('IntersectionObserver' in window)) { basla(); return; }
+      var io = new IntersectionObserver(function(e){
+        if (e.some(function(x){ return x.isIntersecting; })) { io.disconnect(); basla(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(kap);
+    }
+    gozle();
   }
 
   if (document.readyState === 'loading') {

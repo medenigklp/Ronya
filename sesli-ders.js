@@ -399,6 +399,10 @@
     else if (f.hal === '(g)' && GAZ_ADI[f.govde]) ad = GAZ_ADI[f.govde];
     else ad = MOLEKUL[f.govde] || tuzAdi(f.govde) || harfle(f.govde);
     var hal = { '(suda)': ' suda', '(aq)': ' suda', '(k)': ' katı', '(s)': ' sıvı', '(g)': ' gaz' }[f.hal] || '';
+    if (f.hal === '(g)' && !f.yuk) { // "oksijen gazı gaz" değil "oksijen gazı"; "karbondioksit gazı"; H2O(g) "su buharı"
+      if (f.govde === 'H2O') { ad = 'su buharı'; hal = ''; }
+      else hal = /gazı$/.test(ad) ? '' : ' gazı';
+    }
     return (f.kat ? f.kat + ' ' : '') + ad + hal;
   }
   function sozcukAyir(tok) {
@@ -1628,12 +1632,12 @@
     { id: 'duz', ad: 'Düz yazı', aile: 'system-ui', css: null, olcek: 0.72 }
   ];
   var yuklenenYazi = {};
-  function yaziYukle(y) {
-    if (!y.css || yuklenenYazi[y.id]) return;
-    yuklenenYazi[y.id] = 1;
+  function yaziYukle(y) { // el yazısı tipleri siteyle gelir (araclar/yazitipi-tahta.css): internetsiz de çalışır
+    if (!y.css || yuklenenYazi.tahta) return;
+    yuklenenYazi.tahta = 1;
     try {
       var l = document.createElement('link'); l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=' + y.css + '&display=swap';
+      l.href = 'araclar/yazitipi-tahta.css?v=1';
       document.head.appendChild(l);
     } catch (e) {}
   }
@@ -1648,7 +1652,8 @@
     cins: depo.al('cins', 'k'), sesAdi: depo.al('ses', ''), kaynak: depo.al('kaynak', null), bulutSes: depo.al('bulutSes', ''),
     ikili: !!depo.al('ikili', false), bulutSesK: depo.al('bulutSesK', ''), bulutSesE: depo.al('bulutSesE', ''), sesAdiK: depo.al('sesAdiK', ''), sesAdiE: depo.al('sesAdiE', ''),
     tarz: Math.min(3, depo.al('tarz', 0)), hiz: depo.al('hiz', 1), ogretmen: depo.al('ogretmen', true), duzen: depo.al('duzen', 'normal'), buyukluk: depo.al('buyukluk', 1),
-    gorunum: depo.al('gorunum', 'figur')
+    gorunum: depo.al('gorunum', 'figur'),
+    altyazi: !!depo.al('altyazi', false)   // tahtanın altındaki altyazı: tahtada yazılanı tekrarlamasın diye varsayılan kapalı
   };
   if (!/^(figur|foto|video)$/.test(ayar.gorunum)) ayar.gorunum = 'figur';
   if (!TAHTALAR[ayar.tahta]) ayar.tahta = 'beyaz';
@@ -1701,8 +1706,9 @@
       cins = cins || ayar.cins; if (ad === undefined) ad = Izin.ogretmen() ? ayar.sesAdi : '';
       if (this.var && !this.tr.length) this.yukle();
       var self = this, list = this.tr;
-      if (!this.var) return { ses: null, ton: 1, not: 'Bu tarayıcı sesli okumayı desteklemiyor. Ders altyazıyla oynatılıyor.' };
-      if (!list.length) return { ses: null, ton: 1, not: 'Bu cihazda Türkçe ses bulunamadı. Ders altyazıyla oynatılıyor; cihazın ses ayarlarından Türkçe ses eklenebilir.' };
+      var sessiz = ayar.altyazi ? 'Ders altyazıyla oynatılıyor.' : 'Ders sessiz, tahtadaki yazıyla oynatılıyor; konuşulanı yazıyla görmek için Ayarlar’dan altyazıyı açabilirsin.';
+      if (!this.var) return { ses: null, ton: 1, not: 'Bu tarayıcı sesli okumayı desteklemiyor. ' + sessiz };
+      if (!list.length) return { ses: null, ton: 1, not: 'Bu cihazda Türkçe ses bulunamadı; cihazın ses ayarlarından Türkçe ses eklenebilir. ' + sessiz };
       if (ad) { var el = list.filter(function (v) { return v.voiceURI === ad; })[0]; if (el) return { ses: el, ton: 1, not: '' }; }
       var sirala = function (a) { return a.slice().sort(function (x, y) { return (self.dogal(y) - self.dogal(x)) || (y.localService - x.localService); })[0]; };
       var uygun = list.filter(function (v) { return self.cinsi(v) === cins; });
@@ -2151,7 +2157,7 @@
     /* altyazı ve oynatıcı */
     '.sd-altyazi{min-height:3.4em;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.55}',
     '.sd-altyazi .k{border-radius:4px;transition:background-color .12s,color .12s}.sd-altyazi .k.su{background:var(--turuncu-y);color:var(--turuncu-k);box-shadow:0 0 0 2px var(--turuncu-y)}',
-    '.sd-altyazi .bos{color:var(--gri)}',
+    '.sd-altyazi .bos{color:var(--gri)}.sd-altyazi[hidden]{display:none!important}',
     '.sd-altyazi .kim{font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:2px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}',
     '.kim-A{background:#FCE4EE;color:#A3154B}.kim-B{background:#E1ECFA;color:#1A4A9C}',
     '.sd[data-tema="koyu"] .kim-A{background:#4A1E30;color:#FFB4CF}.sd[data-tema="koyu"] .kim-B{background:#1C2C47;color:#A9CBFF}',
@@ -2284,6 +2290,7 @@
     '.sd.akilli .sd-duzen{display:block;flex:1 1 auto;min-height:0}',
     '.sd.akilli .sd-alan{display:flex;flex-direction:column;gap:8px;--tg:calc((100vh - 250px) * 16 / 9)}',
     '@supports (height:100dvh){.sd.akilli .sd-alan{--tg:calc((100dvh - 250px) * 16 / 9)}}',
+    '.sd.akilli.altyazisiz .sd-alan{--tg:calc((100vh - 190px) * 16 / 9)}@supports (height:100dvh){.sd.akilli.altyazisiz .sd-alan{--tg:calc((100dvh - 190px) * 16 / 9)}}',
     '.sd.akilli .sd-cerceve,.sd.akilli .sd-altyazi,.sd.akilli .sd-oynatici{width:100%;max-width:max(320px,var(--tg));margin:0 auto}',
     '.sd.akilli .sd-oynatici .sd-bolum{flex:1 1 200px;max-width:360px;min-width:0}.sd.akilli .sd-oynatici .sd-bolum label{display:none}',
     '.sd.akilli .sd-tahta{aspect-ratio:16/9}',
@@ -2397,6 +2404,7 @@
           '<div class="alan"><span class="etiket">Kalem</span><div class="secim" data-r="kalemler"></div></div>' +
           '<div class="alan"><span class="etiket">Kalem rengi</span><div class="renkler" data-r="renkler"></div></div>' +
           '<div class="alan"><label>Yazı karakteri<select data-r="yaziSec" style="margin-top:6px"></select></label></div>' +
+          '<label class="anahtar"><input type="checkbox" data-r="altyaziGoster"> Tahtanın altında altyazı göster</label>' +
         '</section>' +
         '<section class="kart"><h3>Ses ve anlatım</h3>' +
           '<div class="alan"><span class="etiket">Ses kaynağı</span><div class="secim" data-r="kaynaklar"><button type="button" data-kaynak="bulut" hidden>Doğal sesler</button><button type="button" data-kaynak="cihaz">Cihaz sesi</button><button type="button" data-kaynak="kayit">Öğretmen kaydı</button></div><p class="not" data-r="kaynakNot"></p></div>' +
@@ -2723,6 +2731,7 @@
     r.tarzlar.addEventListener('click', function (e) { var b = e.target.closest('[data-tarz]'); if (!b) return; ayar.tarz = +b.getAttribute('data-tarz'); depo.yaz('tarz', ayar.tarz); Oynatici.hepsi.forEach(function (o) { o.sesListesi(); }); });
     r.hiz.addEventListener('input', function () { ayar.hiz = +r.hiz.value; depo.yaz('hiz', ayar.hiz); Oynatici.hepsi.forEach(function (o) { o.sesListesi(); }); });
     r.ogrGoster.addEventListener('change', function () { ayar.ogretmen = r.ogrGoster.checked; depo.yaz('ogretmen', ayar.ogretmen); Oynatici.hepsi.forEach(function (o) { o.gorunumUygula(); }); });
+    r.altyaziGoster.addEventListener('change', function () { ayar.altyazi = r.altyaziGoster.checked; depo.yaz('altyazi', ayar.altyazi); Oynatici.hepsi.forEach(function (o) { o.gorunumUygula(); o.sesListesi(); }); });
     r.gorunumler.addEventListener('click', function (e) { var b = e.target.closest('[data-gor]'); if (b) self.gorunumSec(b.getAttribute('data-gor')); });
     r.fotoDegistir.addEventListener('click', function () { r.fotoSec.click(); });
     r.fotoSec.addEventListener('change', function () { var f = r.fotoSec.files && r.fotoSec.files[0]; r.fotoSec.value = ''; if (f) self.fotoYukle(f); });
@@ -2863,6 +2872,8 @@
     if (!ayar.ikili) this.ogretmenCins(ayar.cins);
     r.ogretmen.hidden = !ayar.ogretmen;
     r.ogrGoster.checked = !!ayar.ogretmen;
+    r.altyazi.hidden = !ayar.altyazi; r.altyaziGoster.checked = !!ayar.altyazi;
+    this.kokEl.classList.toggle('altyazisiz', !ayar.altyazi);
     this.yuzGorunum();
     // seçim düğmeleri
     r.tahtalar.innerHTML = Object.keys(TAHTALAR).map(function (id) {
@@ -4513,7 +4524,7 @@
   function lameYukle() { // MP3 kodlayıcı yalnız gerektiğinde yüklenir; yüklenemezse dosya WAV olur
     if (window.lamejs && window.lamejs.Mp3Encoder) return Promise.resolve(window.lamejs);
     if (lameSoz) return lameSoz;
-    lameSoz = ['https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js'].reduce(function (zincir, u) {
+    lameSoz = ['araclar/lame.min.js', 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js'].reduce(function (zincir, u) {
       return zincir.catch(function () {
         return new Promise(function (ok, red) {
           var sc = document.createElement('script'), zaman = setTimeout(function () { red(new Error('zaman aşımı')); }, 15000);

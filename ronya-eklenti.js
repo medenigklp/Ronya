@@ -10441,6 +10441,7 @@ window.__t = { parseOrganicName, checkCanonicalName, hcBuildAt, organicMolFormul
     konuSec.onchange = function(){ getir.disabled = !konuSec.value; };
     getir.onclick = function(){
       var v = SESLI_BANKA[sinifSec.value], k = null;
+      if (!window.SesliDers && window.__sesliHazir) { not.textContent = 'Sesli ders hazırlanıyor…'; window.__sesliHazir.then(function(){ if (window.SesliDers) getir.onclick(); }); return; }
       if (!v || !window.SesliDers) return;
       v.temalar.forEach(function(t){ t.konular.forEach(function(x){ if (x.id === konuSec.value) k = x; }); });
       if (!k) return;
@@ -10467,7 +10468,7 @@ window.__t = { parseOrganicName, checkCanonicalName, hcBuildAt, organicMolFormul
     if (!window.RB) window.RB = { ekle: function(v){ SESLI_BANKA[v.sinif] = v; } };
     sesliBankaBekleyen[sid] = new Promise(function(ok, hata){
       var el = document.createElement('script');
-      el.src = 'banka/s' + sid + '.js?v=b4';
+      el.src = 'banka/s' + sid + '.js?v=b5';
       el.onload = function(){ SESLI_BANKA[sid] ? ok(SESLI_BANKA[sid]) : hata(new Error('veri yok')); };
       el.onerror = function(){ delete sesliBankaBekleyen[sid]; hata(new Error('dosya yok')); };
       document.head.appendChild(el);
@@ -10476,7 +10477,14 @@ window.__t = { parseOrganicName, checkCanonicalName, hcBuildAt, organicMolFormul
   }
   function sesliEnter(){
     var kutu = document.getElementById('sesli-kutu');
-    if (!kutu || !window.SesliDers) return;
+    if (!kutu) return;
+    if (!window.SesliDers) { // dosyalar sayfa açıldıktan sonra yükleniyor; hazır olunca tahtayı kur
+      if (window.__sesliHazir && !sesliEnter.bekliyor) {
+        sesliEnter.bekliyor = true;
+        window.__sesliHazir.then(function(){ sesliEnter.bekliyor = false; var ekran = document.getElementById('s-sesli'); if (ekran && ekran.style.display !== 'none') sesliEnter(); });
+      }
+      return;
+    }
     if (!sesliOynatici) sesliOynatici = SesliDers.yerlestir(kutu, { dersler: SesliDers.dersler, metin: true });
   }
   function sesliLeave(){ if (window.SesliDers) SesliDers.durdur(); }

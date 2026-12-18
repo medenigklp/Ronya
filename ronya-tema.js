@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var TEMA_SURUM = 'v13';
+  var TEMA_SURUM = 'v14';
   window.RONYA_TEMA = TEMA_SURUM;
 
   /* ---------- 1. ARAÇ LİSTESİ (ana sayfadaki gruplar) ----------
@@ -89,8 +89,9 @@
         ['EXT:https://yokatlas.yok.gov.tr/', 'YÖK Atlas', 'Üniversite ve bölüm bilgileri. Yeni sekmede açılır.', 'cap']
       ] },
     { id: 'rk-arac', title: 'Araçlar', color: 'karbon',
-      sub: 'Not al, şekil çiz, şifreli PDF ve ZIP aç, video ve fotoğraf indir.',
+      sub: 'Yedekle, not al, şekil çiz, şifreli PDF ve ZIP aç, video ve fotoğraf indir.',
       items: [
+        ['URL:yedek.html', 'Yedekle ve geri yükle', 'Ses kayıtlarını, notlarını, ilerlemeni ve ayarlarını tek dosyada sakla; yeni cihaza taşı.', 'download'],
         ['URL:sekil.html', 'Şekil çizici', 'Kalemle kabaca çiz, şekil düzelsin: geometri ve hazır deney düzenekleri. Resim olarak kaydet.', 'draw'],
         ['URL:notlar.html', 'Notlar', 'Notion gibi sayfa ve alt sayfalar, yapılacaklar, tablo, şablonlar. Notların bu cihazda saklanır.', 'note'],
         ['URL:pdf-kilit.html', 'Şifreli PDF aç', 'Şifreli ya da kilitli PDF’in kilidini kaldır, şifresiz kopyasını kaydet.', 'lock'],
@@ -346,7 +347,35 @@
     '.rk-name{font-size:22px;}',
     '.rk-facts{margin-top:10px;}',
     '.rk-hero{padding-bottom:20px;}}',
-    '@media (max-width:560px){.rk-tools{grid-template-columns:1fr}.rk-jump{display:none}}',
+    '@media (max-width:560px){.rk-jump{display:none}',
+    /* Telefonda iki sütun: simge üstte, ad ve iki satır açıklama; sayfa yarı yarıya kısalır */
+    '.rk-tools{grid-template-columns:1fr 1fr;gap:8px}',
+    '.rk-tool{flex-direction:column;gap:8px;padding:12px;border:1px solid var(--br);background:var(--sf);border-radius:14px}',
+    '.rk-ico{width:40px;height:40px;border-radius:11px}.rk-ico svg{width:21px;height:21px}',
+    '.rk-tool b{font-size:15.5px;margin-bottom:2px}',
+    '.rk-tool span span{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+    '.rk-group{padding:22px 0}.rk-ghead{margin-bottom:12px}}',
+    /* Sık kullandıkların, notlar, konu arama sonuçları */
+    '.rk-hizli{padding:8px 0 clamp(18px,3vw,28px);}',
+    '.rk-hizli[hidden]{display:none;}',
+    '.rk-hizli .rk-ghead{margin-bottom:12px}',
+    '.rk-hizli .rk-h2::before{background:var(--ac);}',
+    '#rk-notlar:empty{display:none}',
+    '#rk-notlar{display:grid;gap:10px;margin:0 auto 18px;}',
+    '.rk-not{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:14px 16px;border-radius:14px;border:1px solid var(--br);background:var(--sf);font-size:15.5px;line-height:1.5;color:var(--tx);}',
+    '.rk-not p{margin:0;flex:1 1 260px}',
+    '.rk-not .rk-not-btn{display:flex;gap:8px;flex-wrap:wrap}',
+    '.rk-not button,.rk-not a{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--br2);background:#fff;color:var(--tx);font:600 14.5px var(--rk-body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}',
+    '.rk-not .ana{background:#14110F;color:#fff;border-color:#14110F}',
+    '#rk-konu:empty{display:none}',
+    '#rk-konu{margin:14px 0 4px}',
+    '#rk-konu h3{margin:0 0 8px;font:700 18px var(--rk-display);color:var(--tx)}',
+    '#rk-konu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}',
+    '#rk-konu a{display:block;padding:12px 14px;border-radius:12px;border:1px solid var(--br);background:var(--sf);color:var(--tx);text-decoration:none}',
+    '#rk-konu a:hover{border-color:var(--br2)}',
+    '#rk-konu b{display:block;font-size:16px;line-height:1.35}',
+    '#rk-konu small{display:block;color:var(--tx3);font-size:13.5px;margin-top:2px}',
+    '#rk-konu em{display:block;font-style:normal;color:var(--tx2);font-size:14px;margin-top:4px}',
     /* Akıllı tahta ve büyük ekran */
     '@media (min-width:1600px){#s-home{--rk-w:1400px;zoom:1.12}}',
     '@media (prefers-reduced-motion:reduce){.rk-fade{animation:none}.rk-tile{transition:none}}'
@@ -366,10 +395,12 @@
         document.documentElement.classList.add('rk-pagelight');
       }
     } catch (e) {}
-    var f = document.createElement('link');
-    f.rel = 'stylesheet';
-    f.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
-    document.head.appendChild(f);
+    if (!document.querySelector('link[href^="araclar/yazitipi.css"]')) { // yazı tipleri siteyle gelir: internetsiz de çalışır
+      var f = document.createElement('link');
+      f.rel = 'stylesheet';
+      f.href = 'araclar/yazitipi.css?v=1';
+      document.head.appendChild(f);
+    }
     var st = document.createElement('style');
     st.id = 'rk-tema-css';
     st.textContent = CSS;
@@ -433,6 +464,10 @@
     }
   }
 
+  function aracHTML(it) {
+    return '<li><button class="rk-tool" type="button" data-nav="' + it[0] + '"><span class="rk-ico">' + icon(it[3]) + '</span>' +
+      '<span><b>' + it[1] + '</b><span>' + it[2] + '</span></span></button></li>';
+  }
   function homeHTML() {
     var total = 0;
     GROUPS.forEach(function (g) { total += g.items.length; });
@@ -460,8 +495,9 @@
     h += '</figure>';
     h += '</div></section>';
 
-    /* Portal (duyuru kaydırıcısı, haftanın sorusu, galeri) buraya yerleşir */
-    h += '<div class="pw rk-portal"></div>';
+    /* Hatırlatmalar (yedek, Ana Ekrana ekle) ve sık kullanılanlar */
+    h += '<div class="rk-wrap"><div id="rk-notlar"></div></div>';
+    h += '<section class="rk-hizli" id="rk-hizli" hidden><div class="rk-wrap"><div class="rk-ghead"><h2 class="rk-h2">Sık kullandıkların</h2><p>En çok ve en son açtıkların.</p></div><ul class="rk-tools" id="rk-hizli-liste"></ul></div></section>';
 
     h += '<div class="rk-wrap"><div class="rk-finder">';
     h += '<label class="rk-search">' + icon('search') + '<input id="rk-q" type="search" placeholder="Ara: mol, redoks, alev…" aria-label="Ekran ara" autocomplete="off"></label>';
@@ -470,19 +506,19 @@
       h += '<button type="button" class="' + g.color + '" data-jump="' + g.id + '"><i></i>' + g.title + '</button>';
     });
     h += '</nav></div>';
-    h += '<p class="rk-empty" id="rk-empty">Bu adla bir ekran bulunamadı. "mol", "gaz" ya da "test" gibi bir kelime dene.</p></div>';
+    h += '<p class="rk-empty" id="rk-empty">Bu adla bir ekran ya da konu bulunamadı. "mol", "gaz" ya da "titrasyon" gibi bir kelime dene.</p>';
+    h += '<div id="rk-konu"></div></div>';
 
     GROUPS.forEach(function (g) {
       h += '<section class="rk-group ' + g.color + '" id="' + g.id + '"><div class="rk-wrap">';
       h += '<div class="rk-ghead"><h2 class="rk-h2">' + g.title + '</h2><p>' + g.sub + '</p></div>';
       h += '<ul class="rk-tools">';
-      g.items.forEach(function (it) {
-        h += '<li><button class="rk-tool" type="button" data-nav="' + it[0] + '">';
-        h += '<span class="rk-ico">' + icon(it[3]) + '</span>';
-        h += '<span><b>' + it[1] + '</b><span>' + it[2] + '</span></span></button></li>';
-      });
+      g.items.forEach(function (it) { h += aracHTML(it); });
       h += '</ul></div></section>';
     });
+
+    /* Portal (duyuru kaydırıcısı, haftanın sorusu, galeri): sayfanın sonunda, görününce yüklenir */
+    h += '<div class="pw rk-portal"></div>';
 
     h += '<footer class="rk-foot"><div class="rk-wrap">Ronya Kimya, Medeni Gökalp tarafından hazırlanıyor. <span style="opacity:.6">Tema ' + TEMA_SURUM + '</span></div></footer>';
     return h;
@@ -507,6 +543,7 @@
         return;
       }
       var id = t.getAttribute('data-nav');
+      kullanimYaz(id);
       if (id.indexOf('EXT:') === 0) { window.open(id.slice(4), '_blank'); return; }
       if (id.indexOf('URL:') === 0) { location.href = id.slice(4); return; }
       if (typeof window.nav === 'function') window.nav(id);
@@ -525,6 +562,7 @@
     /* Arama */
     var q = document.getElementById('rk-q');
     var norm = function (s) { return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
+    var konuKap = document.getElementById('rk-konu'), konuSay = 0;
     q.addEventListener('input', function () {
       var t = norm(q.value.trim()), any = false;
       home.querySelectorAll('.rk-group').forEach(function (g) {
@@ -535,8 +573,115 @@
         });
         g.hidden = n === 0; if (n) any = true;
       });
-      document.getElementById('rk-empty').style.display = any ? 'none' : 'block';
+      var hizli = document.getElementById('rk-hizli'); if (hizli && hizli.getAttribute('data-dolu')) hizli.hidden = !!t;
+      konuAra(t, any);
     });
+    /* Soru bankasındaki konu ve bölüm başlıklarında da ara (dizin ilk aramada yüklenir) */
+    var dizin = null, dizinSoz = null, sonAranan = '';
+    function konuAra(t, aracVar) {
+      sonAranan = t;
+      if (!t || t.length < 2) { konuKap.innerHTML = ''; konuSay = 0; document.getElementById('rk-empty').style.display = aracVar || !t ? 'none' : 'block'; return; }
+      if (!dizin) {
+        if (!dizinSoz) dizinSoz = fetch('banka/konular.json?v=1').then(function (r) { return r.json(); }).then(function (d) {
+          dizin = d.map(function (k) { k.ara = norm([k.a, k.o, k.s, k.t].concat(k.b || []).join(' ')); return k; });
+        }).catch(function () { dizin = []; });
+        dizinSoz.then(function () { if (sonAranan === t) konuAra(t, aracVar); });
+        return;
+      }
+      var sonuc = dizin.filter(function (k) { return k.ara.indexOf(t) !== -1; }).slice(0, 12);
+      konuSay = sonuc.length;
+      konuKap.innerHTML = sonuc.length ? '<h3>Konu anlatımları</h3><ul>' + sonuc.map(function (k) {
+        var bolum = (k.b || []).filter(function (x) { return norm(x).indexOf(t) !== -1; })[0];
+        return '<li><a href="banka.html#/k/' + encodeURIComponent(k.id) + '" data-konu="' + k.id + '"><b>' + esc(k.a) + '</b><small>' + esc(k.s + ' · ' + k.t) + '</small>' +
+          (bolum ? '<em>Bölüm: ' + esc(bolum) + '</em>' : '') + '</a></li>';
+      }).join('') + '</ul>' : '';
+      document.getElementById('rk-empty').style.display = aracVar || sonuc.length ? 'none' : 'block';
+    }
+    konuKap.addEventListener('click', function (e) { var a = e.target.closest('[data-konu]'); if (a) kullanimYaz('URL:banka.html#/k/' + encodeURIComponent(a.getAttribute('data-konu')), a.querySelector('b').textContent); });
+
+    hizliCiz();
+    hatirlatmalar();
+    kaliciIste();
+  }
+
+  /* ---------- Sık kullandıkların: araç açılışlarını sayar ---------- */
+  var KULLANIM = 'ronya_kullanim';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function kullanimOku() { try { return JSON.parse(localStorage.getItem(KULLANIM)) || {}; } catch (e) { return {}; } }
+  function kullanimYaz(id, ad) {
+    if (!id) return;
+    var k = kullanimOku(), r = k[id] || [0, 0]; r[0]++; r[1] = Date.now(); if (ad) r[2] = ad; k[id] = r;
+    try { localStorage.setItem(KULLANIM, JSON.stringify(k)); } catch (e) {}
+  }
+  function aracBul(id) {
+    for (var i = 0; i < GROUPS.length; i++) for (var j = 0; j < GROUPS[i].items.length; j++) if (GROUPS[i].items[j][0] === id) return { it: GROUPS[i].items[j], renk: GROUPS[i].color };
+    return null;
+  }
+  function hizliCiz() {
+    var kap = document.getElementById('rk-hizli'), liste = document.getElementById('rk-hizli-liste');
+    if (!kap || !liste) return;
+    var k = kullanimOku(), simdi = Date.now();
+    var sira = Object.keys(k).map(function (id) {
+      var gun = (simdi - k[id][1]) / 86400000;
+      return { id: id, puan: k[id][0] + 6 / (1 + gun) }; // çok açılan ve yeni açılan öne çıkar
+    }).sort(function (a, b) { return b.puan - a.puan; });
+    var html = '', n = 0;
+    sira.forEach(function (x) {
+      if (n >= 8) return;
+      var a = aracBul(x.id);
+      if (a) { html += aracHTML(a.it).replace('<li>', '<li class="' + a.renk + '">'); n++; return; }
+      var m = x.id.match(/^URL:banka\.html#\/k\/(.+)$/);
+      if (m) { html += '<li class="kobalt"><button class="rk-tool" type="button" data-nav="' + esc(x.id) + '"><span class="rk-ico">' + icon('book') + '</span><span><b>' + esc(k[x.id][2] || 'Konu ' + decodeURIComponent(m[1])) + '</b><span>Soru bankasında konu anlatımı</span></span></button></li>'; n++; }
+    });
+    if (n < 2) { kap.hidden = true; kap.removeAttribute('data-dolu'); return; }
+    liste.innerHTML = html; kap.hidden = false; kap.setAttribute('data-dolu', '1');
+  }
+
+  /* ---------- Hatırlatmalar: yedek ve Ana Ekrana ekle ---------- */
+  function notGoster(id, metin, dugmeler, gun) {
+    var kap = document.getElementById('rk-notlar'); if (!kap || document.getElementById('rk-not-' + id)) return;
+    try { var bekle = +localStorage.getItem('ronya_not_' + id) || 0; if (bekle > Date.now()) return; } catch (e) {}
+    var d = document.createElement('div'); d.className = 'rk-not'; d.id = 'rk-not-' + id;
+    d.innerHTML = '<p>' + metin + '</p><div class="rk-not-btn">' + (dugmeler || '') + '<button type="button" data-kapat>Sonra</button></div>';
+    d.querySelector('[data-kapat]').addEventListener('click', function () {
+      try { localStorage.setItem('ronya_not_' + id, String(Date.now() + (gun || 14) * 86400000)); } catch (e) {}
+      d.remove();
+    });
+    kap.appendChild(d);
+  }
+  function kayitSay(db, depo) {
+    return new Promise(function (ok) {
+      if (!window.indexedDB) return ok(0);
+      var r; try { r = indexedDB.open(db); } catch (e) { return ok(0); }
+      r.onupgradeneeded = function () { try { r.transaction.abort(); } catch (e) {} }; // yoksa oluşturma
+      r.onerror = function () { ok(0); };
+      r.onsuccess = function () {
+        var d = r.result;
+        if (!d.objectStoreNames.contains(depo)) { d.close(); return ok(0); }
+        var c = d.transaction(depo).objectStore(depo).count();
+        c.onsuccess = function () { d.close(); ok(c.result); }; c.onerror = function () { d.close(); ok(0); };
+      };
+    });
+  }
+  function hatirlatmalar() {
+    var ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var ekranda = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (ios && !ekranda) notGoster('anaekran', '<b>Ronya\'yı Ana Ekrana ekle:</b> Safari, 7 gün açmadığın sitelerin kayıtlarını silebiliyor. Paylaş → <b>Ana Ekrana Ekle</b> ile eklersen ses kayıtların ve notların silinmez.', '', 30);
+    var ilerleme = 0;
+    try { var b = JSON.parse(localStorage.getItem('ronya_banka_v1')); ilerleme = b && b.q ? Object.keys(b.q).length : 0; } catch (e) {}
+    Promise.all([kayitSay('sesliDers', 'kayit'), kayitSay('ronya-notlar', 'sayfalar')]).then(function (n) {
+      if (!n[0] && !n[1] && ilerleme < 20) return; // saklanacak bir şey yok
+      var son = null; try { son = localStorage.getItem('ronya_son_yedek'); } catch (e) {}
+      var gun = son ? Math.floor((Date.now() - Date.parse(son)) / 86400000) : null;
+      if (gun !== null && gun < 30) return;
+      var ne = [n[0] ? n[0] + ' ses ve video kaydı' : '', n[1] ? n[1] + ' not sayfası' : '', ilerleme ? ilerleme + ' çözülmüş soru' : ''].filter(Boolean).join(', ');
+      notGoster('yedek', (gun === null ? '<b>Henüz yedek almadın.</b> ' : '<b>Son yedeğin ' + gun + ' gün önce.</b> ') + 'Bu cihazda ' + ne + ' var; telefon değişir ya da veriler silinirse kaybolur.', '<a class="ana" href="yedek.html">Yedekle</a>', 14);
+    });
+  }
+  function kaliciIste() {
+    var st = navigator.storage;
+    if (!st || !st.persisted || !st.persist || /Firefox\//.test(navigator.userAgent)) return; // Firefox izin penceresi açıyor
+    st.persisted().then(function (p) { if (!p) return st.persist(); }).catch(function () {});
   }
 
   /* ---------- 5. EMOJİ TEMİZLİĞİ ----------

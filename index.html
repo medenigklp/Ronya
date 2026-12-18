@@ -17,8 +17,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ronya Kimya</title>
+<link rel="stylesheet" href="araclar/yazitipi.css?v=1">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=Great+Vibes&display=swap');
 :root{
   --bg:#08090f;--sf:#0f1117;--sf2:#161922;--sf3:#1c2030;
   --br:#1e2535;--br2:#252d40;
@@ -1045,6 +1045,7 @@ function nav(id){
   if (id === 'lab3d') { setTimeout(function(){ initLab3dPage(); }, 100); }
   if (id === 'flashcard') { setTimeout(function(){ updateCardUI(); }, 50); }
   if (id === 'cozelti') { setTimeout(function(){ drawCoz(); }, 50); }
+  if (id === 'bagSim') { setTimeout(function(){ if (typeof startBagSim === 'function') startBagSim(); }, 60); }
   var mn=document.getElementById('mn');
   if(mn) mn.style.display='none';
   for(var i=0;i<SCREENS.length;i++){
@@ -3003,16 +3004,16 @@ setTimeout(function() {
         <div class="card">
           <div class="slbl">İncelemek İstediğiniz Tür</div>
           <select class="sel" id="bag-molecule" onchange="startBagSim()">
-            <option value="H2O">H₂O (Polar Kovalent - Kırık Doğru)</option>
-            <option value="NH3">NH₃ (Polar Kovalent - Üçgen Piramit)</option>
-            <option value="CH4">CH₄ (Polar Kovalent - Düzgün Dörtyüzlü)</option>
-            <option value="BH3">BH₃ (Polar Kovalent - Düzlem Üçgen)</option>
-            <option value="BeH2">BeH₂ (Polar Kovalent - Doğrusal)</option>
+            <option value="H2O">H₂O (Polar Molekül - Kırık Doğru)</option>
+            <option value="NH3">NH₃ (Polar Molekül - Üçgen Piramit)</option>
+            <option value="CH4">CH₄ (Apolar Molekül - Düzgün Dörtyüzlü)</option>
+            <option value="BH3">BH₃ (Apolar Molekül - Düzlem Üçgen)</option>
+            <option value="BeH2">BeH₂ (Apolar Molekül - Doğrusal)</option>
             <option value="H2">H₂ (Apolar Kovalent - Tekli Bağ)</option>
             <option value="O2">O₂ (Apolar Kovalent - İkili Bağ)</option>
             <option value="N2">N₂ (Apolar Kovalent - Üçlü Bağ)</option>
-            <option value="CO2">CO₂ (Apolar Kovalent - İkili Bağlar)</option>
-            <option value="HCN">HCN (Polar Kovalent - Üçlü Bağ)</option>
+            <option value="CO2">CO₂ (Polar Bağlar, Apolar Molekül - Doğrusal)</option>
+            <option value="HCN">HCN (Polar Molekül - Üçlü Bağ)</option>
             <option value="HF">HF (Polar Kovalent - Tekli Bağ)</option>
             <option value="C2H6">C₂H₆ (Etan)</option>
             <option value="C2H4">C₂H₄ (Eten)</option>
@@ -3179,7 +3180,7 @@ document.addEventListener('click', function(e) {
       // EĞER TARAYICIDA CHART.JS YOKSA İNTERNETTEN ANINDA İNDİRİR VE GRAFİĞİ AÇAR (KESİN ÇÖZÜM)
       if (typeof Chart === 'undefined') {
         var script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+        script.src = 'araclar/chart.umd.min.js'; // Chart.js 4.6.3 siteyle gelir (sürüm sabit, internetsiz çalışır)
         script.onload = function() { setTimeout(initDengeGraph, 200); };
         document.head.appendChild(script);
       } else {
@@ -3326,6 +3327,10 @@ function startBagSim() {
   var cv = document.getElementById('bagCanvas'); if(!cv) return;
   var ctx = cv.getContext('2d'); var title = document.getElementById('bag-title');
   if(window.bagAnimLoop) cancelAnimationFrame(window.bagAnimLoop);
+  // Çizim 300x260'lık düzende yapılır, ekran genişliği ve piksel yoğunluğuna göre ölçeklenir (TV'de keskin)
+  var BW = 300, BH = 260, oran = (cv.clientWidth || BW) / BW * (window.devicePixelRatio || 1);
+  cv.width = Math.round(BW * oran); cv.height = Math.round(BH * oran);
+  ctx.setTransform(oran, 0, 0, oran, 0, 0);
   var frame = 0;
 
   function atomNode(ctx, x, y, r, sym, col) {
@@ -3371,8 +3376,8 @@ function startBagSim() {
   }
 
   function loop() {
-    ctx.clearRect(0,0,cv.width,cv.height);
-    var p = Math.min(frame++/40, 1); var cx = cv.width/2, cy = cv.height/2;
+    ctx.clearRect(0,0,BW,BH);
+    var p = Math.min(frame++/40, 1); var cx = BW/2, cy = BH/2;
 
     if (mol === "H2O") {
       title.textContent = "H₂O - Oksijen Üzerinde 2 Çift Ortaklanmamış Elektron (Kırık Doğru, ~104.5°)";
@@ -3434,7 +3439,7 @@ function startBagSim() {
       if (p>=1 && bagViewMode==='lewis'){ ePair(lx,cy,Math.PI,20,'#f59e0b'); ePair(rx,cy,0,20,'#f59e0b'); }
 
     } else if (mol === "CO2") {
-      title.textContent = "CO₂ - Apolar Kovalent, 2 İkili Bağ (Doğrusal, 180°)";
+      title.textContent = "CO₂ - Polar Kovalent Bağlar, Apolar Molekül, 2 İkili Bağ (Doğrusal, 180°)";
       var lx=cx-70*p, rx=cx+70*p;
       bondLine(cx,cy,lx,cy,2); bondLine(cx,cy,rx,cy,2);
       atomNode(ctx, lx, cy, 22, "O", "#ff6b6b"); atomNode(ctx, rx, cy, 22, "O", "#ff6b6b");
@@ -3689,12 +3694,25 @@ function izotopHesapla() {
 <script src="validation.js"></script>
 <script src="ses.js"></script>
 <script src="element_hikayeler.js"></script>
-<script src="sesli-studyo.js"></script>
-<script src="sesli-kalem.js"></script>
-<script src="sesli-sunum.js"></script>
-<script src="sesli-ses.js"></script>
-<script src="sesli-video.js"></script>
-<script src="sesli-ders.js"></script>
+<script>
+/* Sesli ders dosyaları (yaklaşık 750 KB) sayfa açıldıktan sonra yüklenir: ana sayfa beklemeden görünür.
+   Sıra korunur (async=false). Hazır olunca window.__sesliHazir çözülür. */
+(function () {
+  var dosyalar = ['sesli-studyo.js', 'sesli-kalem.js', 'sesli-sunum.js', 'sesli-ses.js', 'sesli-video.js', 'sesli-ders.js'];
+  window.__sesliHazir = new Promise(function (ok) {
+    function yukle() {
+      var kalan = dosyalar.length;
+      dosyalar.forEach(function (f) {
+        var s = document.createElement('script'); s.src = f; s.async = false;
+        s.onload = s.onerror = function () { if (--kalan === 0) ok(!!window.SesliDers); };
+        document.body.appendChild(s);
+      });
+    }
+    if (document.readyState === 'complete') setTimeout(yukle, 0);
+    else window.addEventListener('load', function () { setTimeout(yukle, 0); });
+  });
+})();
+</script>
 <script src="ronya-eklenti.js"></script>
 <script src="ronya-portal.js"></script>
 <script src="ronya-tema.js?v=18"></script>

@@ -1874,6 +1874,8 @@ function fazUpdate(){
 // ======================================================
 window.addEventListener('load', function(){
   buildTabs();
+  // İlk sekme (Asit-Baz) seçili görünüyor; paneli de açık olsun, yoksa sayfa boş açılıyordu
+  var ilkPanel = document.querySelector('.simpanel'); if (ilkPanel) ilkPanel.classList.add('on');
   abBuildSubstanceSelect(); abUpdate();
   atomBuildChips(); atomDraw();
   solidBuildChips(); solidUpdate();

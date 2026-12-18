@@ -23,7 +23,8 @@
      GET  /ayar  → {"ogrenci": {"k": "...", "e": "..."}}  (herkese açık)
      POST /ayar  → {"anahtar": "...", "ogrenci": {...}}  yalnız öğretmen anahtarıyla; seçim depoya (KV) yazılır.
    Anahtarın kendisi burada yok, yalnız SHA-256 özeti var (OGRETMEN_OZET). Anahtarı değiştirmek için
-   Variables and Secrets'e OGRETMEN_OZET adında yeni özet yazılabilir (Type: Text).
+   Variables and Secrets'e OGRETMEN_OZET adında yeni özet yazılabilir (Type: Text); yazılan değer koddakinin yerine geçer.
+   Sitelerdeki sesli-ders.js'te de aynı özet (OGRETMEN_OZET) olmalıdır.
 
    Kendi sesin (sürüm 4): öğretmenin sesinin kopyası (Google Gemini TTS, ses kopyalama).
      Kurulum: Variables and Secrets → Add → Type: Secret, Name: GEMINI_KEY, Value: Google AI Studio'daki API anahtarı.
@@ -49,7 +50,7 @@ const VARSAYILAN_SITELER = ['https://medenigklp.github.io'];
 const VARSAYILAN_SINIR = { dogal: 30000, sade: 120000 };
 const AZAMI_KARAKTER = 1400;
 const DAKIKADA_ISTEK = 120; // aynı adresten dakikada en çok yeni ses (okul ağlarında birçok öğrenci tek adresten gelir)
-const OGRETMEN_OZET = 'eeb6c158a4aba2056a2d4768c8d5e11a326cd6cc2631b0a14d5d90d08eb1435c';
+const OGRETMEN_OZET = '0b793840e2f0b849225962d374d1e38d3b0b468cbfb163d959d49451b3ffd9c9';
 const VARSAYILAN_OGRENCI = { k: 'tr-TR-Chirp3-HD-Kore', e: 'tr-TR-Chirp3-HD-Charon' };
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta';
 const BENIM = { model: 'gemini-3.8-flash-tts', sinir: 150000, oran: 16000, stil: 'sakin, net ve doğal bir öğretmen anlatımı', bicim: 'mulaw;rate=16000' };

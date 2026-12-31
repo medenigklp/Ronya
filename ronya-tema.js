@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var TEMA_SURUM = 'v14';
+  var TEMA_SURUM = 'v16';
   window.RONYA_TEMA = TEMA_SURUM;
 
   /* ---------- 1. ARAÇ LİSTESİ (ana sayfadaki gruplar) ----------
@@ -77,6 +77,7 @@
     { id: 'rk-sinav', title: 'Sınava hazırlan', color: 'lityum',
       sub: 'Kendini dene, eksiğini bul, düzenli çalış.',
       items: [
+        ['URL:hazirlik/', 'Hazırlık Merkezi', 'ÖABT Kimya, Kimya Olimpiyatı, Üniversite Kimyası ve IB Kimya: konu özetleri, tekrar kartları, sınırsız hesap sorusu, süreli denemeler, yazılı provalar.', 'trophy'],
         ['URL:banka.html#/yanlislar', 'Deneme ve yanlışlarım', 'Karma deneme sınavı, net hesabı ve yanlış yaptığın soruların tekrarı.', 'target'],
         ['URL:test.html', 'Konu testleri', 'Konu ve soru sayısını seç, testi çöz. Kendi sorunu kimya yazımı, geometri ve deney şekliyle ekle.', 'list'],
         ['quiz', 'Element testi', 'Sembol ve isim eşleştirme. Yanlış yaptıkların takip edilir.', 'symbol'],

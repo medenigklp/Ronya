@@ -77,7 +77,7 @@
     { id: 'rk-sinav', title: 'Sınava hazırlan', color: 'lityum',
       sub: 'Kendini dene, eksiğini bul, düzenli çalış.',
       items: [
-        ['URL:hazirlik/', 'Hazırlık Merkezi', 'ÖABT Kimya: konu özetleri, tekrar kartları, sınırsız hesap sorusu, ÖSYM dağılımında süreli denemeler. Olimpiyat, üniversite, IB ve TUS sırada.', 'trophy'],
+        ['URL:hazirlik/', 'Hazırlık Merkezi', 'ÖABT Kimya, Kimya Olimpiyatı ve Üniversite Kimyası: konu özetleri, tekrar kartları, sınırsız hesap sorusu, süreli denemeler, yazılı provalar.', 'trophy'],
         ['URL:banka.html#/yanlislar', 'Deneme ve yanlışlarım', 'Karma deneme sınavı, net hesabı ve yanlış yaptığın soruların tekrarı.', 'target'],
         ['URL:test.html', 'Konu testleri', 'Konu ve soru sayısını seç, testi çöz. Kendi sorunu kimya yazımı, geometri ve deney şekliyle ekle.', 'list'],
         ['quiz', 'Element testi', 'Sembol ve isim eşleştirme. Yanlış yaptıkların takip edilir.', 'symbol'],

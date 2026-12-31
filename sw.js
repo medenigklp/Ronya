@@ -8,9 +8,10 @@
    - Önbellekte olmayan bir dosya internetten bir kez gelince o da saklanır.
    Yeni dosya eklersen aşağıdaki ONBELLEK listesine ekle ve CACHE sürümünü artır.
    ============================================================ */
-var CACHE = 'ronya-v27';
+var CACHE = 'ronya-v28';
 
 var ONBELLEK = [
+  'hazirlik/', 'hazirlik/index.html', 'hazirlik/paket.html', 'hazirlik/yazdir.html', 'hazirlik/motor.css?v=1', 'hazirlik/bicim.js?v=1', 'hazirlik/motor.js?v=1', 'hazirlik/uretec.js?v=1', 'hazirlik/lib/smiles-drawer.min.js', 'hazirlik/veri/konu?v=1', 'hazirlik/veri/konu-analitik.js?v=1', 'hazirlik/veri/konu-anorganik.js?v=1', 'hazirlik/veri/konu-fizikokimya.js?v=1', 'hazirlik/veri/konu-organik.js?v=1', 'hazirlik/veri/konu-temel.js?v=1', 'hazirlik/veri/oabt-denemeler.js?v=1', 'hazirlik/veri/paket-oabt.js?v=1',
   './', 'banka.html', 'denge.html', 'elektro.html', 'gaz-lab.html', 'index.html', 'indir.html', 'kcc.html',
   'laboratuvar.html', 'molekul-cizici.html', 'notlar.html', 'orbital.html', 'organik.html', 'pdf-kilit.html',
   'sekil.html', 'seri-kaplar.html', 'simulasyonlar.html', 'test.html', 'yedek.html', 'zip.html',

@@ -8,7 +8,7 @@
    - Önbellekte olmayan bir dosya internetten bir kez gelince o da saklanır.
    Yeni dosya eklersen aşağıdaki ONBELLEK listesine ekle ve CACHE sürümünü artır.
    ============================================================ */
-var CACHE = 'ronya-v30';
+var CACHE = 'ronya-v31';
 
 var ONBELLEK = [
   'hazirlik/veri/paket-tus.js?v=1', 'hazirlik/veri/tus-konu-1.js?v=1', 'hazirlik/veri/tus-konu-2.js?v=1', 'hazirlik/veri/tus-konu-3.js?v=1', 'hazirlik/veri/tus-konu-4.js?v=1', 'hazirlik/veri/tus-uretec.js?v=1', 'hazirlik/veri/tus-yazili.js?v=1', 'hazirlik/veri/tus-denemeler.js?v=1', 'hazirlik/veri/paket-ib.js?v=1', 'hazirlik/veri/ib-konu-1.js?v=1', 'hazirlik/veri/ib-konu-2.js?v=1', 'hazirlik/veri/ib-konu-3.js?v=1', 'hazirlik/veri/ib-konu-4.js?v=1', 'hazirlik/veri/ib-uretec.js?v=1', 'hazirlik/veri/ib-yazili.js?v=1', 'hazirlik/veri/ib-denemeler.js?v=1', 'hazirlik/veri/paket-universite.js?v=1', 'hazirlik/veri/universite-denemeler.js?v=1', 'hazirlik/veri/universite-klasik.js?v=1', 'hazirlik/veri/universite-konu.js?v=1', 'hazirlik/veri/olimpiyat-denemeler.js?v=1', 'hazirlik/veri/olimpiyat-konu-1.js?v=1', 'hazirlik/veri/olimpiyat-konu-2.js?v=1', 'hazirlik/veri/olimpiyat-konu-3.js?v=1', 'hazirlik/veri/olimpiyat-yazili.js?v=1', 'hazirlik/veri/paket-olimpiyat.js?v=1', 'hazirlik/', 'hazirlik/index.html', 'hazirlik/paket.html', 'hazirlik/yazdir.html', 'hazirlik/motor.css?v=1', 'hazirlik/bicim.js?v=1', 'hazirlik/motor.js?v=1', 'hazirlik/uretec.js?v=1', 'hazirlik/lib/smiles-drawer.min.js', 'hazirlik/veri/konu-analitik.js?v=1', 'hazirlik/veri/konu-anorganik.js?v=1', 'hazirlik/veri/konu-fizikokimya.js?v=1', 'hazirlik/veri/konu-organik.js?v=1', 'hazirlik/veri/konu-temel.js?v=1', 'hazirlik/veri/oabt-denemeler.js?v=1', 'hazirlik/veri/paket-oabt.js?v=1',
